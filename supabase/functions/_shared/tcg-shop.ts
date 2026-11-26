@@ -27,9 +27,26 @@ export function tcgGameForPath(path: string | null | undefined) {
   return group === "tcg" && rest.length === 0 ? TCG_GAMES.find(([key]) => key === game) : undefined;
 }
 
-export function isTcgShopProduct(name: string, path: string | null | undefined): boolean {
-  return Boolean(tcgGameForPath(path)) &&
-    !/\b(?:panini|cromos?|stickers?|topps|funko|army painter)\b/i.test(name);
+export function isTcgShopProduct(
+  name: string,
+  path: string | null | undefined,
+  options?: Record<string, unknown> | null,
+): boolean {
+  const normalize = (value: unknown) => String(value ?? "")
+    .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
+  const title = normalize(name);
+  if (!tcgGameForPath(path) || tcgFormatForName(name) === "accessories" ||
+      /\b(?:panini|cromos?|stickers?|topps|funko|army painter|pre[\s-]?release|prelanzamiento|presentacion(?:es)?|sneak preview|preview trials?)\b/.test(title)) {
+    return false;
+  }
+  const language = Object.entries(options ?? {}).find(([key, value]) =>
+    /^(?:idioma|language|lang|lengua)$/.test(normalize(key)) && normalize(value)
+  );
+  // Supplier attributes refer to the edition. A title such as "Japanese
+  // 4th Anniversary Set English" names the set and the actual language.
+  return language
+    ? /\b(?:es|esp|spa|en|eng|espanol|castellano|spanish|ingles|english)\b/.test(normalize(language[1]))
+    : /\b(?:espanol|castellano|spanish|ingles|english)\b/.test(title);
 }
 
 export function tcgFormatForName(name: string): TcgFormat | undefined {

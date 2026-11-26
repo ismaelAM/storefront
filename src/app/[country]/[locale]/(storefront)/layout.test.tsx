@@ -72,8 +72,9 @@ describe("StorefrontLayout", () => {
   it("loads just the TCG root and retains the configured labels and visibility", async () => {
     const game = { id: "cat_mtg", name: "Magic: The Gathering", permalink: "tcg/mtg", children: [] };
     const hidden = { id: "cat_pkm", name: "Pokémon", permalink: "tcg/pokemon", children: [] };
+    const unlisted = { id: "cat_dl", name: "Disney Lorcana", permalink: "tcg/lorcana", children: [] };
     vi.mocked(cachedGetCategory).mockResolvedValue({
-      id: "cat_tcg", name: "TCG", permalink: "tcg", children: [game, hidden],
+      id: "cat_tcg", name: "TCG", permalink: "tcg", children: [game, hidden, unlisted],
     } as never);
     vi.mocked(getSitePageData).mockResolvedValue({
       content: [{

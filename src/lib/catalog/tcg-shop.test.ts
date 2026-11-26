@@ -28,7 +28,22 @@ describe("TCG storefront", () => {
     expect(isTcgShopProduct("Panini One Piece Stickers", "tcg/one-piece")).toBe(false);
     expect(isTcgShopProduct("Army Painter", "tcg/otros")).toBe(false);
     expect(isTcgShopProduct("Sleeves", "accessories")).toBe(false);
-    expect(isTcgShopProduct("One Piece Official Sleeves", "tcg/one-piece")).toBe(true);
+    expect(isTcgShopProduct("One Piece Official Sleeves English", "tcg/one-piece")).toBe(false);
+  });
+
+  it("accepts only confirmed Spanish or English retail editions", () => {
+    expect(isTcgShopProduct("One Piece Japanese 4th Anniversary Set English", "tcg/one-piece")).toBe(true);
+    expect(isTcgShopProduct("Magic Collector Booster Alemán", "tcg/mtg")).toBe(false);
+    expect(isTcgShopProduct("Magic Collector Booster", "tcg/mtg", { Idioma: "Español" })).toBe(true);
+    expect(isTcgShopProduct("Magic Collector Booster", "tcg/mtg")).toBe(false);
+    expect(isTcgShopProduct("Magic Collector Booster English", "tcg/mtg", { Idioma: "Francés" })).toBe(false);
+  });
+
+  it("excludes presentations and prerelease kits while keeping ordinary sealed releases", () => {
+    expect(isTcgShopProduct("Presentación: MTG Inglés (5+1)", "tcg/mtg")).toBe(false);
+    expect(isTcgShopProduct("Vanguard Sneak Preview Kit Inglés", "tcg/vanguard")).toBe(false);
+    expect(isTcgShopProduct("MTG Prerelease Pack Español", "tcg/mtg")).toBe(false);
+    expect(isTcgShopProduct("MTG Play Booster Display Español", "tcg/mtg")).toBe(true);
   });
 
   it("distinguishes decks, boosters, collections and game accessories", () => {

@@ -3664,7 +3664,7 @@ async function syncProductToSpree(
   const tcgFormat = tcgFormatForName(spreeProductName);
   const sourceTags = [
     managedTag,
-    ...(isTcgShopProduct(spreeProductName, key) ? [TCG_CATALOG_TAG, ...(tcgFormat ? [TCG_FORMAT_TAG_PREFIX + tcgFormat] : [])] : []),
+    ...(isTcgShopProduct(product.name, key, catalogContext?.options) ? [TCG_CATALOG_TAG, ...(tcgFormat ? [TCG_FORMAT_TAG_PREFIX + tcgFormat] : [])] : []),
     ...(sourceCode === "devir" ? ["devir"] : []),
     review ? reviewTag : readyTag,
     ...(review ? ["REVISION-HUMANA", "NECESITA-TU-AYUDA"] : []),
@@ -10069,7 +10069,7 @@ async function tcgFactoryDiscoverPublicBatch(
     try {
       const detail = await tcgFactoryTextFetch(url);
       const product = parseTcgFactoryPublicProduct(detail.html, url, section);
-      if (isExcludedCatalogLanguage(product) || !isTcgShopProduct(product.productName, product.categoryKey)) continue;
+      if (!isTcgShopProduct(product.productName, product.categoryKey, product.options)) continue;
       await upsertTcgFactoryDiscovery(supplier.id, product, runId);
       discovered += 1;
     } catch (error) {
@@ -10607,7 +10607,7 @@ async function tcgFactoryTick(
         url,
         refreshingOffers ? undefined : state.section,
       );
-      if (isExcludedCatalogLanguage(publicProduct) || !isTcgShopProduct(publicProduct.productName, publicProduct.categoryKey)) return;
+      if (!isTcgShopProduct(publicProduct.productName, publicProduct.categoryKey, publicProduct.options)) return;
       await upsertTcgFactoryDiscovery(supplier.id, publicProduct, itemRunId);
       outcome.discovered = 1;
 
@@ -10630,7 +10630,7 @@ async function tcgFactoryTick(
         url,
         refreshingOffers ? undefined : state.section,
       );
-      if (isExcludedCatalogLanguage(authenticatedProduct)) return;
+      if (!isTcgShopProduct(authenticatedProduct.productName, authenticatedProduct.categoryKey, authenticatedProduct.options)) return;
       if (authenticatedProduct.availability !== "available" && authenticatedProduct.availability !== "preorder") {
         await reconcileUnavailableTcgFactoryProduct(config, supplier.id, authenticatedProduct, itemRunId, categories, defs);
         return;

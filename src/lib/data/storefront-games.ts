@@ -38,5 +38,7 @@ export const getStorefrontGames = cache(async (country: string, locale: string) 
       : [];
   });
 
-  return [...configured, ...byPermalink.values()];
+  // A menu with valid game entries is the editorial selection. The legacy
+  // empty editor placeholders still use the automatic game list.
+  return byPermalink.size < games.length ? configured : games;
 });
