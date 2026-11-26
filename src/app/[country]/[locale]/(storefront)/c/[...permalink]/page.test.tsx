@@ -94,6 +94,7 @@ describe("category Puck product request budget", () => {
     expect(mocks.products).toHaveBeenCalledExactlyOnceWith("category-1", {
       limit: 8,
       tags_name_in: ["bison-tcg-catalog"],
+      in_stock: true,
       fields: PRODUCT_CARD_FIELDS,
     });
   });
@@ -106,6 +107,7 @@ describe("category Puck product request budget", () => {
     expect(mocks.products).toHaveBeenCalledExactlyOnceWith("category-1", {
       limit: 8,
       tags_name_in: ["bison-tcg-catalog"],
+      in_stock: true,
       fields: [...PRODUCT_CARD_FIELDS, "variants"],
       expand: ["variants"],
     });
@@ -127,6 +129,7 @@ describe("category Puck product request budget", () => {
     expect(mocks.products).toHaveBeenCalledExactlyOnceWith("category-1", {
       limit: 8,
       tags_name_in: ["bison-tcg-catalog"],
+      in_stock: true,
       fields: [...PRODUCT_CARD_FIELDS, "variants"],
       expand: ["variants"],
     });
@@ -144,6 +147,7 @@ describe("category Puck product request budget", () => {
     expect(mocks.products).toHaveBeenCalledExactlyOnceWith("category-1", {
       limit: 8,
       tags_name_in: ["bison-tcg-catalog"],
+      in_stock: true,
       fields: PRODUCT_CARD_FIELDS,
     });
   });

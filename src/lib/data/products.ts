@@ -79,6 +79,7 @@ export async function getProductSearchSuggestions(query: string) {
     search,
     fields: ["id", "name", "slug", "price", "thumbnail_url"],
     limit: 6,
+    in_stock: true,
     tags_name_in: [TCG_CATALOG_TAG],
   });
   return data;

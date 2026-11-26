@@ -2,7 +2,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import { readTcgFormat } from "@/lib/catalog/tcg-navigation";
-import { TCG_CATALOG_TAG, TCG_FORMATS, TCG_FORMAT_TAG_PREFIX, tcgGameForPath } from "../../../../../../../supabase/functions/_shared/tcg-shop";
+import { TCG_CATALOG_TAG, TCG_FORMAT_TAG_PREFIX, tcgGameForPath } from "../../../../../../../supabase/functions/_shared/tcg-shop";
 import type { Metadata } from "next";
 import { CategoryPuckRenderer } from "@/components/puck/CategoryPuckRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -53,7 +53,7 @@ export default async function CategoryPage({
   if (!game) notFound();
 
   const rawFormat = rawSearchParams.format;
-  const format = readTcgFormat(Array.isArray(rawFormat) ? rawFormat[0] : rawFormat);
+  const format = readTcgFormat(Array.isArray(rawFormat) ? rawFormat[0] : rawFormat, fullPermalink);
   const formatTag = format ? TCG_FORMAT_TAG_PREFIX + format : TCG_CATALOG_TAG;
   const t = await getTranslations({ locale: locale as Locale, namespace: "tcgShop" });
 
@@ -116,7 +116,7 @@ export default async function CategoryPage({
   const categoryProducts =
     categoryCatalogParams.limit === 0
       ? { data: [] }
-      : await getCategoryProducts(category.id, { ...categoryCatalogParams, tags_name_in: [formatTag] });
+      : await getCategoryProducts(category.id, { ...categoryCatalogParams, tags_name_in: [formatTag], in_stock: true });
 
   return (
     <div>
@@ -141,7 +141,9 @@ export default async function CategoryPage({
 
       <div className="container mx-auto px-4 pt-4 sm:px-6 lg:px-8">
         <nav aria-label={t("allFormats")} className="mb-5 flex flex-wrap gap-2">
-          {[undefined, ...TCG_FORMATS].map((option) => (
+          {([undefined, "boosters", "decks", "commander", "standard", "sets"] as const)
+            .filter((option) => !option || readTcgFormat(option, fullPermalink))
+            .map((option) => (
             <Link
               key={option ?? "all"}
               href={`${basePath}/c/${category.permalink}${option ? `?format=${option}` : ""}`}
@@ -163,6 +165,7 @@ export default async function CategoryPage({
           listName={`Category: ${category.name}`}
           categoryId={category.id}
           baseParams={{ in_category: category.id, tags_name_in: [formatTag] }}
+          availableOnly
           fetchProducts={fetchCategoryProducts}
           fetchFilters={getProductFilters}
         />

@@ -1,4 +1,4 @@
-import { isTcgShopProduct, isTcgSupplierProduct, tcgFormatForName, TCG_CATALOG_TAG, TCG_FORMAT_TAG_PREFIX } from "../_shared/tcg-shop.ts";
+import { isTcgSupplierProduct, tcgCatalogTagsForProduct, TCG_CATALOG_TAG, TCG_FORMAT_TAG_PREFIX } from "../_shared/tcg-shop.ts";
 import { AsyncLocalStorage } from "node:async_hooks";
 import { createHash } from "node:crypto";
 import { createClient } from "npm:@supabase/supabase-js@2.116.0";
@@ -3661,10 +3661,9 @@ async function syncProductToSpree(
   const managedTag = catalogContext ? "catalog-managed" : "devir";
   const readyTag = catalogContext ? "catalog-ready" : "devir-ready";
   const reviewTag = catalogContext ? "catalog-review" : "devir-review";
-  const tcgFormat = tcgFormatForName(spreeProductName);
   const sourceTags = [
     managedTag,
-    ...(isTcgShopProduct(spreeProductName, key) ? [TCG_CATALOG_TAG, ...(tcgFormat ? [TCG_FORMAT_TAG_PREFIX + tcgFormat] : [])] : []),
+    ...tcgCatalogTagsForProduct(spreeProductName, key),
     ...(sourceCode === "devir" ? ["devir"] : []),
     review ? reviewTag : readyTag,
     ...(review ? ["REVISION-HUMANA", "NECESITA-TU-AYUDA"] : []),

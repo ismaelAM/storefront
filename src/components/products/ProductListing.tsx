@@ -33,6 +33,7 @@ interface ProductListingProps {
   categoryId?: string;
   /** Extra params always merged into the products list fetch (e.g. in_category). */
   baseParams?: ProductListParams;
+  availableOnly?: boolean;
   /**
    * Server action fetching a page of products. Must be a server action
    * reference (not an inline closure) so it can be passed to the client
@@ -89,13 +90,18 @@ async function ProductListingInner({
   listName,
   categoryId,
   baseParams,
+  availableOnly,
   fetchProducts,
   fetchFilters,
   emptyMessage,
 }: ProductListingProps): Promise<ReactElement> {
   const t = await getTranslations({ locale, namespace: "products" });
 
-  const queryParams = buildProductQueryParams(state.filters, state.query);
+  const activeFilters = availableOnly
+    ? { ...state.filters, availability: undefined }
+    : state.filters;
+  const queryParams = buildProductQueryParams(activeFilters, state.query);
+  const availabilityParams = availableOnly ? { in_stock: true } : {};
 
   // Base SDK list params for the current filter/sort/query state.
   // The client island reuses this when fetching subsequent pages.
@@ -109,6 +115,7 @@ async function ProductListingInner({
     limit: PAGE_SIZE,
     ...queryParams,
     ...baseParams,
+    ...availabilityParams,
     fields: PRODUCT_LIST_FIELDS,
   };
 
@@ -121,6 +128,7 @@ async function ProductListingInner({
   const filterFetchParams = wrapInRansackParams({
     ...filterQueryParams,
     ...baseParams,
+    ...availabilityParams,
   });
 
   // Products fetch intentionally un-caught: a failure here is a real
@@ -145,8 +153,10 @@ async function ProductListingInner({
   return (
     <>
       <ListingFilterBar
-        filtersData={filtersResponse}
-        activeFilters={state.filters}
+        filtersData={availableOnly && filtersResponse
+          ? { ...filtersResponse, filters: filtersResponse.filters.filter((filter) => filter.type !== "availability") }
+          : filtersResponse}
+        activeFilters={activeFilters}
         totalCount={totalCount}
       />
 

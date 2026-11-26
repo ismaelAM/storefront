@@ -42,7 +42,7 @@ export default async function HomePage({ params }: HomePageProps) {
 
   const readProducts = async (params: ProductListParams) => {
     try {
-      const response = await cachedListProducts(params, { locale, country }, "dtc", userToken);
+      const response = await cachedListProducts({ ...params, in_stock: true }, { locale, country }, "dtc", userToken);
       return response.data ?? [];
     } catch (error) {
       console.error("HomePuckRenderer: failed to load products", error);

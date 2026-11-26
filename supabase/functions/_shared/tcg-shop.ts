@@ -17,7 +17,7 @@ export const TCG_GAMES = [
   ["shadowverse", "Shadowverse: Evolve", "SE"],
 ] as const;
 
-export const TCG_FORMATS = ["boosters", "decks", "sets", "accessories"] as const;
+export const TCG_FORMATS = ["boosters", "decks", "commander", "standard", "sets", "accessories"] as const;
 export type TcgFormat = (typeof TCG_FORMATS)[number];
 export const TCG_CATALOG_TAG = "bison-tcg-catalog";
 export const TCG_FORMAT_TAG_PREFIX = "bison-format:";
@@ -31,7 +31,9 @@ export function isTcgShopProduct(
   name: string,
   path: string | null | undefined,
 ): boolean {
-  return Boolean(tcgGameForPath(path)) && tcgFormatForName(name) !== "accessories" &&
+  const game = tcgGameForPath(path);
+  return Boolean(game) && tcgFormatForName(name) !== "accessories" &&
+    (game?.[0] !== "mtg" || !isMtgDeckMultipack(name)) &&
     !/\b(?:panini|cromos?|stickers?|topps|funko|army painter|pre[\s-]?release|prelanzamiento|presentaci[oó]n(?:es)?|sneak preview|preview trials?)\b/i.test(name);
 }
 
@@ -41,6 +43,8 @@ export function isTcgSupplierProduct(
   options?: Record<string, unknown> | null,
 ): boolean {
   if (!isTcgShopProduct(name, path)) return false;
+  if (tcgGameForPath(path)?.[0] === "mtg" && tcgFormatForName(name) === "decks" &&
+      !mtgDeckFormatForName(name)) return false;
   const normalize = (value: unknown) => String(value ?? "")
     .normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().trim();
   const language = Object.entries(options ?? {}).find(([key, value]) =>
@@ -58,10 +62,32 @@ export function tcgFormatForName(name: string): TcgFormat | undefined {
     return "accessories";
   }
   // "Commander" alone is ambiguous (e.g. Commander Legends Booster Box).
-  if (/\b(?:mazos?|decks?|starter kit|precons?)\b/i.test(name)) return "decks";
+  if (/\b(?:mazos?|decks?|starter kit|pre[ -]?cons?|premontados?|preconstructed)\b/i.test(name)) return "decks";
   if (/\b(?:bundles?|sets?|prerelease|kits?|preludio|begin+er|begginer|principiante|double pack|limited card (?:pack|park)|collection|selection box)\b/i.test(name)) {
     return "sets";
   }
   if (/\b(?:boosters?|sobres?|blisters?)\b/i.test(name)) return "boosters";
   return undefined;
+}
+
+function isMtgDeckMultipack(name: string): boolean {
+  const deck = tcgFormatForName(name) === "decks";
+  return deck && /\b(?:display|expositor|cart[oó]n)\b|\b(?:[2-9]|\d{2,})\s*(?:mazos?|decks?)\b|\b(?:pack|caja|set)\s+(?:de|of)\s+\d+\b/i.test(name);
+}
+
+export function mtgDeckFormatForName(name: string): "commander" | "standard" | undefined {
+  if (tcgFormatForName(name) !== "decks" || isMtgDeckMultipack(name)) return undefined;
+  const commander = /\b(?:commander|edh)\b/i.test(name);
+  const standard = /\b(?:standard|est[aá]ndar)\b/i.test(name);
+  if (commander && !standard) return "commander";
+  if (standard && !commander &&
+      !/\b(?:pioneer|modern|legacy|historic|pauper|brawl)\b/i.test(name)) return "standard";
+  return undefined;
+}
+
+export function tcgCatalogTagsForProduct(name: string, path: string | null | undefined): string[] {
+  if (!isTcgShopProduct(name, path)) return [];
+  const format = tcgFormatForName(name);
+  const deckFormat = tcgGameForPath(path)?.[0] === "mtg" ? mtgDeckFormatForName(name) : undefined;
+  return [TCG_CATALOG_TAG, ...[format, deckFormat].filter(Boolean).map((tag) => TCG_FORMAT_TAG_PREFIX + tag)];
 }

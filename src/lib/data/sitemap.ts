@@ -61,7 +61,7 @@ export async function getSitemapResourceCount(
   const response =
     resource === "products"
       ? await getClient().products.list(
-          { page: 1, limit: 1, fields: ["id"], tags_name_in: [TCG_CATALOG_TAG] },
+          { page: 1, limit: 1, fields: ["id"], tags_name_in: [TCG_CATALOG_TAG], in_stock: true },
           options,
         )
       : await getClient().categories.list(
@@ -86,6 +86,7 @@ export async function getSitemapProductPage(
       limit,
       expand: ["media"],
       tags_name_in: [TCG_CATALOG_TAG],
+      in_stock: true,
       fields: ["id", "slug", "updated_at", "media", ...TRANSLATED_FIELDS],
     },
     options,

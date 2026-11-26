@@ -3,6 +3,8 @@ import { describe, expect, it } from "vitest";
 import {
   isTcgShopProduct,
   isTcgSupplierProduct,
+  mtgDeckFormatForName,
+  tcgCatalogTagsForProduct,
   tcgFormatForName,
 } from "../../../supabase/functions/_shared/tcg-shop";
 import { readTcgFormat, tcgNavigation } from "./tcg-navigation";
@@ -53,5 +55,26 @@ describe("TCG storefront", () => {
     expect(tcgFormatForName("One Piece Limited Card Pack")).toBe("sets");
     expect(tcgFormatForName("One Piece Deck Sleeves")).toBe("accessories");
     expect(readTcgFormat("unknown")).toBeUndefined();
+  });
+
+  it("tags individual Commander and Standard decks only within Magic", () => {
+    expect(tcgCatalogTagsForProduct("Fallout Science! Commander Deck Inglés", "tcg/mtg")).toEqual([
+      "bison-tcg-catalog", "bison-format:decks", "bison-format:commander",
+    ]);
+    expect(tcgCatalogTagsForProduct("Magic mazo premontado Estándar español", "tcg/mtg")).toEqual([
+      "bison-tcg-catalog", "bison-format:decks", "bison-format:standard",
+    ]);
+    expect(readTcgFormat("standard", "tcg/mtg")).toBe("standard");
+    expect(readTcgFormat("standard", "tcg/yugioh")).toBeUndefined();
+  });
+
+  it("ignores cartons and leaves ambiguous starter kits out of Magic deck subformats", () => {
+    expect(isTcgSupplierProduct("Commander Display 4 Decks Fallout Inglés", "tcg/mtg")).toBe(false);
+    expect(isTcgSupplierProduct("Arena Starter Kit (12 mazos) Bloomburrow Español", "tcg/mtg")).toBe(false);
+    expect(isTcgSupplierProduct("Magic Final Fantasy Starter Kit Inglés", "tcg/mtg")).toBe(false);
+    expect(isTcgSupplierProduct("Magic Challenger Deck Standard Inglés", "tcg/mtg")).toBe(true);
+    expect(mtgDeckFormatForName("Magic Standard Commander Deck Inglés")).toBeUndefined();
+    expect(mtgDeckFormatForName("Magic Commander Legends Booster Box Inglés")).toBeUndefined();
+    expect(mtgDeckFormatForName("Magic Standard / Pioneer Challenger Deck Inglés")).toBeUndefined();
   });
 });

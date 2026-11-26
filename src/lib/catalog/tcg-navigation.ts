@@ -25,6 +25,7 @@ function gameOrder(path: string): number {
 }
 const featuredGames = ["tcg/mtg", "tcg/one-piece", "tcg/yugioh", "tcg/lorcana"];
 
-export function readTcgFormat(raw: unknown): TcgFormat | undefined {
+export function readTcgFormat(raw: unknown, path?: string): TcgFormat | undefined {
+  if ((raw === "commander" || raw === "standard") && tcgGameForPath(path)?.[0] !== "mtg") return undefined;
   return TCG_FORMATS.find((format) => format === raw);
 }

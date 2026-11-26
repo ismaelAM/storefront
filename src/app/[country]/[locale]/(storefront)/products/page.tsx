@@ -67,6 +67,7 @@ export default async function ProductsPage({
         listId={listId}
         listName={listName}
         baseParams={{ tags_name_in: [TCG_CATALOG_TAG] }}
+        availableOnly
         fetchProducts={getProducts}
         fetchFilters={getProductFilters}
         emptyMessage={
