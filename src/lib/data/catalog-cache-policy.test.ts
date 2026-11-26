@@ -37,6 +37,7 @@ describe("catalogue cache economy", () => {
       search: "Magic Play Booster",
       fields: ["id", "name", "slug", "price", "thumbnail_url"],
       limit: 6,
+      in_stock: true,
       tags_name_in: ["bison-tcg-catalog"],
     }, { country: "es", locale: "es" });
   });
