@@ -674,7 +674,7 @@ function discoveryFixture(stalledUrl?: string, failure = "budget") {
     parseTcgFactoryPublicProduct: (_html: string, url: string) => ({
       sourceUrl: url,
       categoryKey: "tcg/mtg",
-      productName: "Magic Booster",
+      productName: "Magic Booster English",
       availability: "available",
       reference: url,
       referencePriceNet: 20,

@@ -2,6 +2,7 @@ import type { Category } from "@spree/sdk";
 import { describe, expect, it } from "vitest";
 import {
   isTcgShopProduct,
+  isTcgSupplierProduct,
   tcgFormatForName,
 } from "../../../supabase/functions/_shared/tcg-shop";
 import { readTcgFormat, tcgNavigation } from "./tcg-navigation";
@@ -32,11 +33,11 @@ describe("TCG storefront", () => {
   });
 
   it("accepts only confirmed Spanish or English retail editions", () => {
-    expect(isTcgShopProduct("One Piece Japanese 4th Anniversary Set English", "tcg/one-piece")).toBe(true);
-    expect(isTcgShopProduct("Magic Collector Booster Alemán", "tcg/mtg")).toBe(false);
-    expect(isTcgShopProduct("Magic Collector Booster", "tcg/mtg", { Idioma: "Español" })).toBe(true);
-    expect(isTcgShopProduct("Magic Collector Booster", "tcg/mtg")).toBe(false);
-    expect(isTcgShopProduct("Magic Collector Booster English", "tcg/mtg", { Idioma: "Francés" })).toBe(false);
+    expect(isTcgSupplierProduct("One Piece Japanese 4th Anniversary Set English", "tcg/one-piece")).toBe(true);
+    expect(isTcgSupplierProduct("Magic Collector Booster Alemán", "tcg/mtg")).toBe(false);
+    expect(isTcgSupplierProduct("Magic Collector Booster", "tcg/mtg", { Idioma: "Español" })).toBe(true);
+    expect(isTcgSupplierProduct("Magic Collector Booster", "tcg/mtg")).toBe(false);
+    expect(isTcgSupplierProduct("Magic Collector Booster English", "tcg/mtg", { Idioma: "Francés" })).toBe(false);
   });
 
   it("excludes presentations and prerelease kits while keeping ordinary sealed releases", () => {

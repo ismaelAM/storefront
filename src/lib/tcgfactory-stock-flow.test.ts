@@ -77,7 +77,7 @@ function fixture(
   };
   const product = {
     categoryKey: "tcg/one-piece",
-    productName: "Fundas One Piece",
+    productName: "Booster Box One Piece Inglés",
     sourceUrl: "https://tcgfactory.com/es/distribucion/fundas.html",
     externalVariantId: "ean_1",
     availability: "unavailable",
