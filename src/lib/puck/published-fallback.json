@@ -101,7 +101,7 @@
           "type": "HeroHome",
           "props": {
             "id": "hero-home",
-            "text": "Explora, descubre y encuentra tu próximo juego favorito.\n\nYa sea para una partida rápida, una noche entre amigos o una batalla épica de varias horas… aquí siempre hay sitio para una más.\n\n¿Qué vamos a jugar?",
+            "text": "Cajas, mazos y colecciones de juegos de cartas. Explora nuestra selección de Magic, One Piece, Yu-Gi-Oh! y más TCG.",
             "title": "BisonTCG",
             "density": "compact",
             "textColor": "var(--text-muted)",
@@ -234,24 +234,64 @@
             "id": "navigation",
             "items": [
               {
-                "visible": true,
-                "labelOverride": "",
-                "categoryPermalink": ""
+                "categoryPermalink": "tcg/mtg",
+                "labelOverride": "Magic: The Gathering",
+                "visible": true
               },
               {
-                "visible": true,
-                "labelOverride": "",
-                "categoryPermalink": ""
+                "categoryPermalink": "tcg/one-piece",
+                "labelOverride": "One Piece Card Game",
+                "visible": true
               },
               {
-                "visible": true,
-                "labelOverride": "",
-                "categoryPermalink": ""
+                "categoryPermalink": "tcg/yugioh",
+                "labelOverride": "Yu-Gi-Oh!",
+                "visible": true
               },
               {
-                "visible": true,
-                "labelOverride": "",
-                "categoryPermalink": ""
+                "categoryPermalink": "tcg/cyberpunk",
+                "labelOverride": "Cyberpunk TCG",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/dbscg-fusion-world",
+                "labelOverride": "Dragon Ball Fusion World",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/dbscg-masters",
+                "labelOverride": "Dragon Ball Masters",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/digimon",
+                "labelOverride": "Digimon Card Game",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/gundam",
+                "labelOverride": "Gundam Card Game",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/palworld",
+                "labelOverride": "Palworld",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/shadowverse",
+                "labelOverride": "Shadowverse: Evolve",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/vanguard",
+                "labelOverride": "Cardfight!! Vanguard",
+                "visible": true
+              },
+              {
+                "categoryPermalink": "tcg/weiss-schwarz",
+                "labelOverride": "Weiß Schwarz",
+                "visible": true
               }
             ]
           }
