@@ -85,7 +85,7 @@ export default async function HomePage({ params }: HomePageProps) {
         basePath={basePath}
         data={data}
       />
-      <UpcomingTcgReleases locale={locale as Locale} now={now} />
+      <UpcomingTcgReleases locale={locale as Locale} now={now} editorialContent={data.content} />
     </>
   );
 }

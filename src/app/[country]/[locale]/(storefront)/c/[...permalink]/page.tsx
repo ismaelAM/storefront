@@ -172,7 +172,7 @@ export default async function CategoryPage({
         />
       </div>
       {!format && !listingState.query && (
-        <UpcomingTcgReleases locale={locale as Locale} now={new Date()} gamePath={fullPermalink} />
+        <UpcomingTcgReleases locale={locale as Locale} now={new Date()} gamePath={fullPermalink} editorialContent={data.content} />
       )}
     </div>
   );

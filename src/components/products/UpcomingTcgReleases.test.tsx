@@ -29,4 +29,13 @@ describe("TCG release announcements", () => {
     });
     expect(section).toBeNull();
   });
+
+  it("lets an existing editor announcement take precedence", async () => {
+    const section = await UpcomingTcgReleases({
+      locale: "es",
+      now: new Date("2026-11-27T12:00:00Z"),
+      editorialContent: [{ type: "Banner", props: { id: "bison-upcoming-overview-20261127" } }],
+    });
+    expect(section).toBeNull();
+  });
 });

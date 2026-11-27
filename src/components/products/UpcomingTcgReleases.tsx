@@ -1,3 +1,4 @@
+import type { Data } from "@puckeditor/core";
 import { getTranslations } from "next-intl/server";
 import { tcgGameForPath } from "../../../supabase/functions/_shared/tcg-shop";
 
@@ -14,11 +15,16 @@ export async function UpcomingTcgReleases({
   locale,
   now,
   gamePath,
+  editorialContent,
 }: {
   locale: Locale;
   now: Date;
   gamePath?: string;
+  editorialContent?: Data["content"];
 }) {
+  if (editorialContent?.some((block) => typeof block.props.id === "string" && block.props.id.startsWith("bison-upcoming-"))) {
+    return null;
+  }
   const day = new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Madrid" }).format(now);
   const upcoming = releases.filter((release) => release.date >= day && (!gamePath || release.path === gamePath));
   if (!upcoming.length) return null;
