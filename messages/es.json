@@ -691,5 +691,16 @@
     "sets": "Sets y colecciones",
     "accessories": "Accesorios del juego",
     "description": "Cajas, sobres, mazos y accesorios de tus juegos de cartas favoritos."
+  },
+  "tcgUpcoming": {
+    "heading": "Próximos lanzamientos",
+    "availability": "Consulta la disponibilidad y el precio antes de reservar.",
+    "ask": "Consultar reserva",
+    "emailSubject": "Consulta de reserva · {title}",
+    "nauctisTitle": "Nauctis: el reino sumergido",
+    "nauctis": "Caja Play Booster de 30 sobres en español o inglés y Bundle en inglés.",
+    "gloriousVictors": "Caja de 24 sobres en español.",
+    "malevolent": "Caja EX-14 de 24 sobres en inglés.",
+    "eastBlue": "Caja EB-06 de 24 sobres en inglés."
   }
 }

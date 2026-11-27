@@ -691,5 +691,16 @@
     "sets": "Coffrets et collections",
     "accessories": "Accessoires de jeu",
     "description": "Boîtes, boosters, decks et accessoires pour vos jeux de cartes préférés."
+  },
+  "tcgUpcoming": {
+    "heading": "Prochaines sorties",
+    "availability": "Renseignez-vous sur la disponibilité et le prix avant de réserver.",
+    "ask": "Demander une précommande",
+    "emailSubject": "Demande de précommande · {title}",
+    "nauctisTitle": "Nauctis : le royaume englouti",
+    "nauctis": "Display de 30 boosters de jeu en espagnol ou en anglais et Bundle en anglais.",
+    "gloriousVictors": "Display de 24 boosters en espagnol.",
+    "malevolent": "Display EX-14 de 24 boosters en anglais.",
+    "eastBlue": "Display EB-06 de 24 boosters en anglais."
   }
 }

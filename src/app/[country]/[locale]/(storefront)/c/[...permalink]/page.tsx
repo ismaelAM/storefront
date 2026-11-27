@@ -7,6 +7,7 @@ import type { Metadata } from "next";
 import { CategoryPuckRenderer } from "@/components/puck/CategoryPuckRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductListing } from "@/components/products/ProductListing";
+import { UpcomingTcgReleases } from "@/components/products/UpcomingTcgReleases";
 import { getCategory, getCategoryProducts } from "@/lib/data/categories";
 import { resolveCurrency } from "@/lib/data/markets";
 import { getCategoryPageData } from "@/lib/puck/get-category-data";
@@ -170,6 +171,9 @@ export default async function CategoryPage({
           fetchFilters={getProductFilters}
         />
       </div>
+      {!format && !listingState.query && (
+        <UpcomingTcgReleases locale={locale as Locale} now={new Date()} gamePath={fullPermalink} />
+      )}
     </div>
   );
 }

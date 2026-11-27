@@ -2,6 +2,7 @@ import { TCG_CATALOG_TAG } from "../../../../../../supabase/functions/_shared/tc
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
 import { ProductListing } from "@/components/products/ProductListing";
+import { UpcomingTcgReleases } from "@/components/products/UpcomingTcgReleases";
 import { resolveCurrency } from "@/lib/data/markets";
 import { getProductFilters, getProducts } from "@/lib/data/products";
 import { generateProductsMetadata } from "@/lib/metadata/products";
@@ -74,6 +75,7 @@ export default async function ProductsPage({
           query ? t("noMatchingProducts", { query }) : t("tryAdjustingFilters")
         }
       />
+      {!query && <UpcomingTcgReleases locale={locale as Locale} now={new Date()} />}
     </div>
   );
 }

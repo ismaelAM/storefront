@@ -691,5 +691,16 @@
     "sets": "Sets und Kollektionen",
     "accessories": "Spielzubehör",
     "description": "Displays, Booster, Decks und Zubehör für deine Lieblingskartenspiele."
+  },
+  "tcgUpcoming": {
+    "heading": "Kommende Veröffentlichungen",
+    "availability": "Frag vor der Reservierung nach Verfügbarkeit und Preis.",
+    "ask": "Vorbestellung anfragen",
+    "emailSubject": "Vorbestellanfrage · {title}",
+    "nauctisTitle": "Nauctis: Das versunkene Reich",
+    "nauctis": "Play-Booster-Display mit 30 Boostern auf Spanisch oder Englisch und das englische Bundle.",
+    "gloriousVictors": "Display mit 24 Boostern auf Spanisch.",
+    "malevolent": "EX-14-Display mit 24 Boostern auf Englisch.",
+    "eastBlue": "EB-06-Display mit 24 Boostern auf Englisch."
   }
 }

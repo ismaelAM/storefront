@@ -691,5 +691,16 @@
     "sets": "Conjuntos e coleções",
     "accessories": "Acessórios do jogo",
     "description": "Caixas, boosters, baralhos e acessórios para os teus jogos de cartas favoritos."
+  },
+  "tcgUpcoming": {
+    "heading": "Próximos lançamentos",
+    "availability": "Consulta a disponibilidade e o preço antes de reservar.",
+    "ask": "Consultar pré-reserva",
+    "emailSubject": "Pedido de informação sobre reserva · {title}",
+    "nauctisTitle": "Nauctis: The Sunken Realm",
+    "nauctis": "Display Play Booster de 30 boosters em espanhol ou inglês e Bundle em inglês.",
+    "gloriousVictors": "Display de 24 boosters em espanhol.",
+    "malevolent": "Display EX-14 de 24 boosters em inglês.",
+    "eastBlue": "Display EB-06 de 24 boosters em inglês."
   }
 }

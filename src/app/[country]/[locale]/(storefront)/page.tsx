@@ -1,6 +1,7 @@
 import type { ProductListParams } from "@spree/sdk";
 import type { Metadata } from "next";
 import { TcgGameDirectory } from "@/components/layout/TcgGameDirectory";
+import { UpcomingTcgReleases } from "@/components/products/UpcomingTcgReleases";
 import { getStorefrontGames } from "@/lib/data/storefront-games";
 import { HomePuckRenderer } from "@/components/puck/HomePuckRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
@@ -84,6 +85,7 @@ export default async function HomePage({ params }: HomePageProps) {
         basePath={basePath}
         data={data}
       />
+      <UpcomingTcgReleases locale={locale as Locale} now={now} />
     </>
   );
 }

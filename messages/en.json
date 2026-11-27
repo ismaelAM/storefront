@@ -691,5 +691,16 @@
     "sets": "Sets and collections",
     "accessories": "Game accessories",
     "description": "Booster boxes, packs, decks and accessories for your favourite trading card games."
+  },
+  "tcgUpcoming": {
+    "heading": "Upcoming releases",
+    "availability": "Ask about availability and price before reserving.",
+    "ask": "Ask about a preorder",
+    "emailSubject": "Preorder enquiry · {title}",
+    "nauctisTitle": "Nauctis: The Sunken Realm",
+    "nauctis": "30-pack Play Booster display in Spanish or English, and the English Bundle.",
+    "gloriousVictors": "24-pack display in Spanish.",
+    "malevolent": "24-pack EX-14 display in English.",
+    "eastBlue": "24-pack EB-06 display in English."
   }
 }
