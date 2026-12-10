@@ -1,9 +1,13 @@
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
+import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { readTcgFormat } from "@/lib/catalog/tcg-navigation";
+import { TCG_CATALOG_TAG, TCG_FORMAT_TAG_PREFIX, tcgGameForPath } from "../../../../../../../supabase/functions/_shared/tcg-shop";
 import type { Metadata } from "next";
 import { CategoryPuckRenderer } from "@/components/puck/CategoryPuckRenderer";
-import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductListing } from "@/components/products/ProductListing";
+import { UpcomingTcgReleases } from "@/components/products/UpcomingTcgReleases";
 import { getCategory, getCategoryProducts } from "@/lib/data/categories";
 import { resolveCurrency } from "@/lib/data/markets";
 import { getCategoryPageData } from "@/lib/puck/get-category-data";
@@ -32,6 +36,7 @@ export async function generateMetadata({
   params,
 }: CategoryPageProps): Promise<Metadata> {
   const { country, locale, permalink } = await params;
+  if (!tcgGameForPath(permalink.join("/"))) return { robots: { index: false } };
   return generateCategoryMetadata({ country, locale, permalink });
 }
 
@@ -43,6 +48,15 @@ export default async function CategoryPage({
   const rawSearchParams = await searchParams;
   const fullPermalink = permalink.join("/");
   const basePath = `/${country}/${locale}`;
+
+  if (fullPermalink === "tcg") permanentRedirect(`${basePath}#juegos`);
+  const game = tcgGameForPath(fullPermalink);
+  if (!game) notFound();
+
+  const rawFormat = rawSearchParams.format;
+  const format = readTcgFormat(Array.isArray(rawFormat) ? rawFormat[0] : rawFormat, fullPermalink);
+  const formatTag = format ? TCG_FORMAT_TAG_PREFIX + format : TCG_CATALOG_TAG;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "tcgShop" });
 
   let category;
   try {
@@ -65,6 +79,11 @@ export default async function CategoryPage({
     notFound();
   }
 
+  category = {
+    ...category,
+    name: game[1],
+    ancestors: category.ancestors?.filter((ancestor) => ancestor.permalink !== "tcg"),
+  };
   const storeUrl = getStoreUrl();
   const canonicalUrl = storeUrl
     ? buildCanonicalUrl(
@@ -81,7 +100,7 @@ export default async function CategoryPage({
         type: "CategoryHero" as const,
         props: {
           id: "category-hero",
-          title: category.name,
+          title: game[1],
           description: category.description ?? "",
           backgroundImage: category.image_url ?? "",
           backgroundColor: "#f9fafb",
@@ -98,7 +117,7 @@ export default async function CategoryPage({
   const categoryProducts =
     categoryCatalogParams.limit === 0
       ? { data: [] }
-      : await getCategoryProducts(category.id, categoryCatalogParams);
+      : await getCategoryProducts(category.id, { ...categoryCatalogParams, tags_name_in: [formatTag], in_stock: true });
 
   return (
     <div>
@@ -122,7 +141,23 @@ export default async function CategoryPage({
       />
 
       <div className="container mx-auto px-4 pt-4 sm:px-6 lg:px-8">
+        <nav aria-label={t("allFormats")} className="mb-5 flex flex-wrap gap-2">
+          {([undefined, "boosters", "decks", "commander", "standard", "sets"] as const)
+            .filter((option) => !option || readTcgFormat(option, fullPermalink))
+            .map((option) => (
+            <Link
+              key={option ?? "all"}
+              href={`${basePath}/c/${category.permalink}${option ? `?format=${option}` : ""}`}
+              prefetch={false}
+              aria-current={option === format ? "page" : undefined}
+              className={option === format ? "rounded-full bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground" : "rounded-full border bg-card px-4 py-2 text-sm hover:bg-secondary"}
+            >
+              {option ? t(option) : t("allFormats")}
+            </Link>
+          ))}
+        </nav>
         <ProductListing
+          key={format ?? "all"}
           state={listingState}
           basePath={basePath}
           currency={currency}
@@ -130,11 +165,15 @@ export default async function CategoryPage({
           listId={`category-${category.id}`}
           listName={`Category: ${category.name}`}
           categoryId={category.id}
-          baseParams={{ in_category: category.id }}
+          baseParams={{ in_category: category.id, tags_name_in: [formatTag] }}
+          availableOnly
           fetchProducts={fetchCategoryProducts}
           fetchFilters={getProductFilters}
         />
       </div>
+      {!format && !listingState.query && (
+        <UpcomingTcgReleases locale={locale as Locale} now={new Date()} gamePath={fullPermalink} editorialContent={data.content} />
+      )}
     </div>
   );
 }

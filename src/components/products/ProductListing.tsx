@@ -11,7 +11,7 @@ import { InfiniteProductList } from "@/components/products/InfiniteProductList";
 import { ListingAnalytics } from "@/components/products/ListingAnalytics";
 import { ListingFilterBar } from "@/components/products/ListingFilterBar";
 import { ProductListingSkeleton } from "@/components/products/ProductListingSkeleton";
-import { PRODUCT_CARD_FIELDS } from "@/lib/data/cached";
+import { PRODUCT_LIST_FIELDS } from "@/lib/data/cached";
 import {
   type ListingSearchParams,
   listingKey,
@@ -33,6 +33,7 @@ interface ProductListingProps {
   categoryId?: string;
   /** Extra params always merged into the products list fetch (e.g. in_category). */
   baseParams?: ProductListParams;
+  availableOnly?: boolean;
   /**
    * Server action fetching a page of products. Must be a server action
    * reference (not an inline closure) so it can be passed to the client
@@ -89,19 +90,24 @@ async function ProductListingInner({
   listName,
   categoryId,
   baseParams,
+  availableOnly,
   fetchProducts,
   fetchFilters,
   emptyMessage,
 }: ProductListingProps): Promise<ReactElement> {
   const t = await getTranslations({ locale, namespace: "products" });
 
-  const queryParams = buildProductQueryParams(state.filters, state.query);
+  const activeFilters = availableOnly
+    ? { ...state.filters, availability: undefined }
+    : state.filters;
+  const queryParams = buildProductQueryParams(activeFilters, state.query);
+  const availabilityParams = availableOnly ? { in_stock: true } : {};
 
   // Base SDK list params for the current filter/sort/query state.
   // The client island reuses this when fetching subsequent pages.
   //
   // `fields` is applied LAST so neither `queryParams` nor `baseParams`
-  // can accidentally override the narrowed card-fields set. This
+  // can accidentally override the listing field set. This
   // restricts the payload to what <ProductCard> and listing analytics
   // actually read — shrinking the cached entry, the RSC→client
   // serialization, and the streaming HTML.
@@ -109,7 +115,8 @@ async function ProductListingInner({
     limit: PAGE_SIZE,
     ...queryParams,
     ...baseParams,
-    fields: PRODUCT_CARD_FIELDS,
+    ...availabilityParams,
+    fields: PRODUCT_LIST_FIELDS,
   };
 
   // Filters fetch: Ransack-wrapped with the same active filter
@@ -121,6 +128,7 @@ async function ProductListingInner({
   const filterFetchParams = wrapInRansackParams({
     ...filterQueryParams,
     ...baseParams,
+    ...availabilityParams,
   });
 
   // Products fetch intentionally un-caught: a failure here is a real
@@ -145,8 +153,10 @@ async function ProductListingInner({
   return (
     <>
       <ListingFilterBar
-        filtersData={filtersResponse}
-        activeFilters={state.filters}
+        filtersData={availableOnly && filtersResponse
+          ? { ...filtersResponse, filters: filtersResponse.filters.filter((filter) => filter.type !== "availability") }
+          : filtersResponse}
+        activeFilters={activeFilters}
         totalCount={totalCount}
       />
 
