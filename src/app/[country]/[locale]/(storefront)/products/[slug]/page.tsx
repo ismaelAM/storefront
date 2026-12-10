@@ -1,13 +1,15 @@
-import { TCG_CATALOG_TAG, tcgGameForPath } from "../../../../../../../supabase/functions/_shared/tcg-shop";
+import { TCG_CATALOG_TAG, TCG_UNDER_ORDER_TAG, tcgGameForPath } from "../../../../../../../supabase/functions/_shared/tcg-shop";
 import type { Data } from "@puckeditor/core";
 import type { Category } from "@spree/sdk";
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
+import { getTranslations } from "next-intl/server";
 import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
 import { ProductPuckRenderer } from "@/components/puck/ProductPuckRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { getLegacyGroupedSpreeProductId } from "@/lib/catalog/legacy-product";
 import { getCatalogGtin } from "@/lib/catalog/seo-identifiers";
+import { STORE_CONTACT } from "@/lib/constants/contact";
 import {
   getCachedCategory,
   getCachedProduct,
@@ -154,9 +156,20 @@ export default async function ProductPage({
     content: [],
     root: {},
   };
-  const { data: productPageData, consultation } = readProductConsultation(
+  const { data: productPageData, consultation: publishedConsultation } = readProductConsultation(
     await getProductPageData(slug, fallbackData),
   );
+  let consultation = publishedConsultation;
+  if (!consultation && !product.in_stock && !product.purchasable && !product.preorder
+    && product.tags?.includes(TCG_UNDER_ORDER_TAG)) {
+    const t = await getTranslations({ locale: locale as Locale, namespace: "products" });
+    const message = t("consultationSubject", { product: product.name });
+    consultation = {
+      description: t("underOrderHelp"),
+      href: `${STORE_CONTACT.whatsappHref}?text=${encodeURIComponent(message)}`,
+      label: STORE_CONTACT.whatsappLabel,
+    };
+  }
 
   return (
     <>

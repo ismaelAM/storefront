@@ -14,7 +14,11 @@ import { ProductImage } from "@/components/ui/product-image";
 import { useStore } from "@/contexts/StoreContext";
 import { trackQuickSearch, trackSelectItem } from "@/lib/analytics/gtm";
 import { getProductSearchSuggestions } from "@/lib/data/products";
-import { normalizeProductSearch } from "@/lib/utils/product-search";
+import {
+  type CatalogScope,
+  catalogHref,
+  normalizeProductSearch,
+} from "@/lib/utils/product-search";
 
 interface SearchBarProps {
   basePath: string;
@@ -91,14 +95,14 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
     onNavigate?.();
   };
 
-  const navigateToResults = () => {
-    router.push(`${basePath}/products?q=${encodeURIComponent(normalizedQuery)}`);
+  const navigateToResults = (scope: CatalogScope) => {
+    router.push(catalogHref(basePath, scope, normalizedQuery));
     closeAfterNavigation();
   };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (normalizedQuery) navigateToResults();
+    if (normalizedQuery) navigateToResults("stock");
   };
 
   // Handle suggestion click
@@ -110,7 +114,8 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
   };
 
   // Close suggestions on blur — delayed to allow click on suggestions
-  const handleBlur = () => {
+  const handleBlur = (event: React.FocusEvent<HTMLDivElement>) => {
+    if (event.currentTarget.contains(event.relatedTarget)) return;
     blurTimeoutRef.current = setTimeout(() => {
       setIsOpen(false);
     }, 200);
@@ -144,9 +149,6 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
           handleSuggestionClick(suggestions[selectedIndex], selectedIndex);
         }
         break;
-      case "Escape":
-        setIsOpen(false);
-        break;
     }
   };
 
@@ -154,7 +156,17 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
     isOpen && (suggestions.length > 0 || loading || normalizedQuery.length >= 2);
 
   return (
-    <div className="relative">
+    <div
+      className="relative"
+      onBlur={handleBlur}
+      onKeyDown={(event) => {
+        if (event.key === "Escape" && showSuggestions) {
+          event.stopPropagation();
+          setIsOpen(false);
+          setSelectedIndex(-1);
+        }
+      }}
+    >
       <form onSubmit={handleSubmit}>
         <InputGroup>
           <InputGroupInput
@@ -166,7 +178,6 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
               if (blurTimeoutRef.current) clearTimeout(blurTimeoutRef.current);
               setIsOpen(true);
             }}
-            onBlur={handleBlur}
             onKeyDown={handleKeyDown}
             placeholder={t("search")}
             autoFocus={autoFocus}
@@ -239,24 +250,24 @@ export function SearchBar({ basePath, autoFocus, onNavigate }: SearchBarProps) {
                     </button>
                   </li>
                 ))}
-                {/* View all results link */}
-                {normalizedQuery && (
-                  <li className="border-t border-gray-100">
-                    <button
-                      type="button"
-                      onClick={navigateToResults}
-                      className="w-full p-3 text-sm text-primary hover:bg-gray-50 text-center font-medium"
-                    >
-                      {t("viewAllResultsFor", { query: normalizedQuery })}
-                    </button>
-                  </li>
-                )}
               </ul>
             ) : normalizedQuery.length >= 2 ? (
               <div className="p-4 text-center text-gray-500 text-sm">
-                {t("noProductsFound")}
+                {t("noStockSuggestions")}
               </div>
             ) : null}
+            {normalizedQuery.length >= 2 && (
+              <div className="flex flex-wrap items-center justify-center gap-x-4 border-t border-gray-100 text-sm font-medium">
+                {suggestions.length > 0 && !loading && (
+                  <button type="button" className="p-3 text-primary hover:underline" onClick={() => navigateToResults("stock")}>
+                    {t("viewStockResults")}
+                  </button>
+                )}
+                <button type="button" className="p-3 text-primary underline-offset-4 hover:underline" onClick={() => navigateToResults("under-order")}>
+                  {t("searchUnderOrder")}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       )}

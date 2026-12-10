@@ -20,6 +20,7 @@ export const TCG_GAMES = [
 export const TCG_FORMATS = ["boosters", "decks", "commander", "standard", "sets", "accessories"] as const;
 export type TcgFormat = (typeof TCG_FORMATS)[number];
 export const TCG_CATALOG_TAG = "bison-tcg-catalog";
+export const TCG_UNDER_ORDER_TAG = "bison-tcg-under-order";
 export const TCG_FORMAT_TAG_PREFIX = "bison-format:";
 
 export function tcgGameForPath(path: string | null | undefined) {

@@ -7,6 +7,7 @@ import { memo } from "react";
 import { HiddenPricePrompt } from "@/components/products/HiddenPricePrompt";
 import { ProductImage } from "@/components/ui/product-image";
 import { trackSelectItem } from "@/lib/analytics/gtm";
+import { TCG_UNDER_ORDER_TAG } from "../../../supabase/functions/_shared/tcg-shop";
 
 interface ProductCardProps {
   product: Product;
@@ -42,6 +43,8 @@ export const ProductCard = memo(function ProductCard({
   const showPreorder =
     Boolean(product.preorder) &&
     !(product.tags ?? []).includes("devir-buy-now");
+  const underOrder = !product.purchasable && !product.in_stock && !product.preorder
+    && Boolean(product.tags?.includes(TCG_UNDER_ORDER_TAG));
 
   const onSale =
     (currentAmountCents != null &&
@@ -72,7 +75,7 @@ export const ProductCard = memo(function ProductCard({
           src={imageUrl}
           alt={product.name}
           fill
-          className="object-cover group-hover:scale-105 transition-transform duration-300"
+          className={`transition-transform duration-300 group-hover:scale-105 ${underOrder ? "object-contain p-2" : "object-cover"}`}
           sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 300px"
           iconClassName="w-16 h-16"
           fetchPriority={fetchPriority}
@@ -125,6 +128,10 @@ export const ProductCard = memo(function ProductCard({
         {showPreorder ? (
           <span className="mt-2 text-sm font-medium text-amber-700">
             {t("preorder")}
+          </span>
+        ) : underOrder ? (
+          <span className="mt-2 inline-flex rounded-full bg-muted px-2.5 py-1 text-xs font-semibold text-foreground">
+            {t("underOrder")}
           </span>
         ) : !product.purchasable ? (
           <span className="mt-2 text-sm text-gray-500">{t("outOfStock")}</span>

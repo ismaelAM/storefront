@@ -126,6 +126,17 @@ describe("ProductCard", () => {
     expect(screen.getByText("outOfStock")).toBeInTheDocument();
   });
 
+  it("shows consultation only for a designated unavailable product", () => {
+    render(
+      <ProductCard
+        product={{ ...outOfStockProduct, tags: ["bison-tcg-under-order"] }}
+        basePath="/es/es"
+      />,
+    );
+    expect(screen.getByText("underOrder")).toBeInTheDocument();
+    expect(screen.queryByText("outOfStock")).not.toBeInTheDocument();
+  });
+
   it("renders image when thumbnail_url is provided", () => {
     render(<ProductCard product={baseProduct} basePath="/us/en" />);
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 
 interface ProductsMetadataParams {
   country: string;
@@ -10,18 +11,20 @@ export async function generateProductsMetadata({
   locale,
 }: ProductsMetadataParams): Promise<Metadata> {
   void country;
-  void locale;
+  const t = await getTranslations({ locale: locale as Locale, namespace: "products" });
+  const title = t("allProducts");
+  const description = t("browseCollection");
 
   return {
-    title: "Products",
-    description: "Browse our full collection of products.",
+    title,
+    description,
     robots: {
       index: false,
       follow: true,
     },
     openGraph: {
-      title: "Products",
-      description: "Browse our full collection of products.",
+      title,
+      description,
       type: "website",
     },
   };

@@ -34,6 +34,7 @@ interface ProductListingProps {
   /** Extra params always merged into the products list fetch (e.g. in_category). */
   baseParams?: ProductListParams;
   availableOnly?: boolean;
+  hideAvailability?: boolean;
   /**
    * Server action fetching a page of products. Must be a server action
    * reference (not an inline closure) so it can be passed to the client
@@ -94,15 +95,15 @@ async function ProductListingInner({
   categoryId,
   baseParams,
   availableOnly,
+  hideAvailability,
   fetchProducts,
   fetchFilters,
   emptyMessage,
   heading,
   hideWhenEmpty,
 }: ProductListingProps): Promise<ReactElement | null> {
-  const t = await getTranslations({ locale, namespace: "products" });
-
-  const activeFilters = availableOnly
+  const showAvailability = !availableOnly && !hideAvailability;
+  const activeFilters = !showAvailability
     ? { ...state.filters, availability: undefined }
     : state.filters;
   const queryParams = buildProductQueryParams(activeFilters, state.query);
@@ -141,13 +142,18 @@ async function ProductListingInner({
   // error boundary rather than masquerade as a legitimate empty
   // results page. Filters fetch is cosmetic (facet counts) so we fall
   // back to a bare filter bar on failure.
-  const [productsResponse, filtersResponse] = await Promise.all([
-    fetchProducts({ ...listParams, page: 1 }),
+  const loadFilters = () =>
     fetchFilters(filterFetchParams).catch((error) => {
       console.error("ProductListing: filters fetch failed", error);
       return null;
-    }),
-  ]);
+    });
+  const productsRequest = fetchProducts({ ...listParams, page: 1 });
+  // An empty stock section is omitted when a category has its own editorial
+  // selection. Loading filter facets for that section would be a wasted call.
+  const filtersRequest = hideWhenEmpty
+    ? productsRequest.then(({ data }) => data.length > 0 ? loadFilters() : null)
+    : loadFilters();
+  const [productsResponse, filtersResponse] = await Promise.all([productsRequest, filtersRequest]);
 
   const products = productsResponse.data;
   const totalCount = productsResponse.meta.count;
@@ -155,12 +161,13 @@ async function ProductListingInner({
 
   const hasResults = products.length > 0;
   if (!hasResults && hideWhenEmpty) return null;
+  const t = await getTranslations({ locale, namespace: "products" });
 
   return (
     <>
       {heading && <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">{heading}</h2>}
       <ListingFilterBar
-        filtersData={availableOnly && filtersResponse
+        filtersData={!showAvailability && filtersResponse
           ? { ...filtersResponse, filters: filtersResponse.filters.filter((filter) => filter.type !== "availability") }
           : filtersResponse}
         activeFilters={activeFilters}
