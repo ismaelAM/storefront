@@ -12,7 +12,7 @@ export async function UnderOrderShelf({ cards, basePath, locale }: UnderOrderShe
   const t = await getTranslations({ locale, namespace: "products" });
 
   return (
-    <section aria-labelledby="under-order-title" className="mt-8 border-t border-border pt-7 sm:mt-10 sm:pt-8">
+    <section id="bajo-pedido" aria-labelledby="under-order-title" className="mt-8 scroll-mt-24 border-t border-border pt-7 sm:mt-10 sm:pt-8">
       <h2 id="under-order-title" className="text-2xl font-bold tracking-tight text-foreground">
         {t("underOrder")}
       </h2>

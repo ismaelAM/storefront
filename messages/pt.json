@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "Não foi possível atualizar as suas preferências regionais. Tente novamente."
   },
   "footer": {
+    "contact": "Contacto",
     "description": "Caixas, boosters, baralhos e acessórios para os teus jogos de cartas favoritos.",
     "shop": "Loja",
     "allProducts": "Todos os produtos",
@@ -193,6 +194,8 @@
     "underOrder": "Por encomenda",
     "restocking": "Em reposição",
     "consultAvailability": "Consultar disponibilidade",
+    "consultByEmail": "Escrever por e-mail",
+    "consultationSubject": "Pedido de informação sobre {product}",
     "extendedFulfillment": "A preparação pode demorar mais do que o habitual."
   },
   "navigation": {
@@ -682,6 +685,9 @@
     "networkError": "Não foi possível calcular. Tente novamente."
   },
   "tcgShop": {
+    "stockFormats": "Filtrar produtos em stock",
+    "seeUnderOrder": "Ver produtos por encomenda",
+    "noStockInSelection": "Experimente outro filtro ou consulte os produtos por encomenda.",
     "catalogName": "Jogos de cartas colecionáveis",
     "games": "Escolhe o teu jogo",
     "allProducts": "Ver todo o catálogo",

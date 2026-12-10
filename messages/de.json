@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "Die regionalen Einstellungen konnten nicht aktualisiert werden. Bitte versuchen Sie es erneut."
   },
   "footer": {
+    "contact": "Kontakt",
     "description": "Displays, Booster, Decks und Zubehör für deine Lieblingskartenspiele.",
     "shop": "Shop",
     "allProducts": "Alle Produkte",
@@ -193,6 +194,8 @@
     "underOrder": "Auf Anfrage",
     "restocking": "In Nachlieferung",
     "consultAvailability": "Verfügbarkeit anfragen",
+    "consultByEmail": "E-Mail schreiben",
+    "consultationSubject": "Anfrage zu {product}",
     "extendedFulfillment": "Die Bearbeitung kann länger dauern als üblich."
   },
   "navigation": {
@@ -682,6 +685,9 @@
     "networkError": "Die Berechnung ist fehlgeschlagen. Bitte erneut versuchen."
   },
   "tcgShop": {
+    "stockFormats": "Lagerartikel filtern",
+    "seeUnderOrder": "Artikel auf Anfrage ansehen",
+    "noStockInSelection": "Wähle einen anderen Filter oder sieh dir die Artikel auf Anfrage an.",
     "catalogName": "Sammelkartenspiele",
     "games": "Wähle dein Spiel",
     "allProducts": "Zum gesamten Sortiment",

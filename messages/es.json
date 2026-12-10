@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "No pudimos actualizar tus preferencias regionales. Inténtalo de nuevo."
   },
   "footer": {
+    "contact": "Contacto",
     "description": "Cajas, sobres, mazos y accesorios de tus juegos de cartas favoritos.",
     "shop": "Tienda",
     "allProducts": "Todos los productos",
@@ -191,6 +192,8 @@
     "underOrder": "Bajo pedido",
     "restocking": "En reposición",
     "consultAvailability": "Consultar disponibilidad",
+    "consultByEmail": "Escribir por correo",
+    "consultationSubject": "Consulta sobre {product}",
     "extendedFulfillment": "La preparación puede tardar más de lo habitual.",
     "standardEdition": "Edición estándar",
     "unavailableVariantHelp": "Las opciones marcadas como agotadas siguen en el catálogo, pero no se pueden comprar ahora mismo."
@@ -682,6 +685,9 @@
     "networkError": "No se pudo calcular. Inténtalo de nuevo."
   },
   "tcgShop": {
+    "stockFormats": "Filtrar productos en stock",
+    "seeUnderOrder": "Ver productos bajo pedido",
+    "noStockInSelection": "Prueba otro filtro o consulta la selección bajo pedido.",
     "catalogName": "Juegos de cartas coleccionables",
     "games": "Elige tu juego",
     "allProducts": "Ver todo el catálogo",

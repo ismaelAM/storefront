@@ -20,6 +20,7 @@ import { useCart } from "@/contexts/CartContext";
 import { useHiddenPricing } from "@/contexts/HiddenPricingContext";
 import { useStore } from "@/contexts/StoreContext";
 import { trackAddToCart, trackViewItem } from "@/lib/analytics/gtm";
+import { STORE_CONTACT } from "@/lib/constants/contact";
 import type { ProductDetailsData, ProductPageVariant } from "@/lib/data/product-details-data";
 import type { OrderConsultation } from "@/lib/puck/under-order";
 
@@ -144,6 +145,10 @@ export function ProductDetails({
     !isPurchasable && !isInStock && !isPreorder && !pricesHidden
       ? consultation
       : undefined;
+  const consultationByEmail = orderConsultation?.href.startsWith("mailto:");
+  const alternateContact = !orderConsultation || consultationByEmail
+    ? STORE_CONTACT.whatsappHref
+    : `${STORE_CONTACT.emailHref}?subject=${encodeURIComponent(t("consultationSubject", { product: product.name }))}`;
 
   const handleAddToCart = async () => {
     const variantId =
@@ -227,9 +232,16 @@ export function ProductDetails({
                 <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {orderConsultation.description}
                 </p>
-                <Button asChild className="mt-4">
-                  <a href={orderConsultation.href}>{orderConsultation.label}</a>
-                </Button>
+                <div className="mt-4 flex flex-wrap gap-2">
+                  <Button asChild>
+                    <a href={orderConsultation.href}>{orderConsultation.label}</a>
+                  </Button>
+                  <Button asChild variant="outline">
+                    <a href={alternateContact}>
+                      {consultationByEmail ? STORE_CONTACT.whatsappLabel : t("consultByEmail")}
+                    </a>
+                  </Button>
+                </div>
               </div>
             ) : isPurchasable && !isInStock ? (
               <div className="space-y-1 rounded-xl border bg-muted px-4 py-3">

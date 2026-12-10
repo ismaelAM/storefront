@@ -117,8 +117,9 @@ export default async function CategoryPage({
     await getCategoryPageData(fullPermalink, fallbackData),
   );
   const { priceMin, priceMax, optionValues } = listingState.filters;
-  const showConsultations = cards.length > 0 && !format && !listingState.query
-    && priceMin === undefined && priceMax === undefined && optionValues.length === 0;
+  const showConsultations = cards.length > 0;
+  const hasStockFilters = Boolean(format || listingState.query || optionValues.length)
+    || priceMin !== undefined || priceMax !== undefined;
   const stockHeading = showConsultations
     ? (await getTranslations({ locale: locale as Locale, namespace: "products" }))("inStock")
     : undefined;
@@ -150,7 +151,17 @@ export default async function CategoryPage({
       />
 
       <div className="container mx-auto px-4 pb-10 pt-4 sm:px-6 lg:px-8">
-        <nav aria-label={t("allFormats")} className="mb-5 flex flex-wrap gap-2">
+        <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
+          <p id="stock-format-label" className="text-sm font-semibold text-foreground">
+            {t("stockFormats")}
+          </p>
+          {showConsultations && (
+            <a href="#bajo-pedido" className="text-sm font-semibold text-primary underline underline-offset-4">
+              {t("seeUnderOrder")}
+            </a>
+          )}
+        </div>
+        <nav aria-labelledby="stock-format-label" className="mb-5 flex flex-wrap gap-2">
           {([undefined, "boosters", "decks", "commander", "standard", "sets"] as const)
             .filter((option) => !option || readTcgFormat(option, fullPermalink))
             .map((option) => (
@@ -177,7 +188,8 @@ export default async function CategoryPage({
           baseParams={{ in_category: category.id, tags_name_in: [formatTag] }}
           availableOnly
           heading={stockHeading}
-          hideWhenEmpty={showConsultations}
+          hideWhenEmpty={showConsultations && !hasStockFilters}
+          emptyMessage={showConsultations ? t("noStockInSelection") : undefined}
           fetchProducts={fetchCategoryProducts}
           fetchFilters={getProductFilters}
         />

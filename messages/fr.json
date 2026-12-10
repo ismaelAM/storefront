@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "Impossible de mettre à jour vos préférences régionales. Veuillez réessayer."
   },
   "footer": {
+    "contact": "Contact",
     "description": "Boîtes, boosters, decks et accessoires pour vos jeux de cartes préférés.",
     "shop": "Boutique",
     "allProducts": "Tous les produits",
@@ -193,6 +194,8 @@
     "underOrder": "Sur demande",
     "restocking": "En réapprovisionnement",
     "consultAvailability": "Vérifier la disponibilité",
+    "consultByEmail": "Écrire par e-mail",
+    "consultationSubject": "Demande concernant {product}",
     "extendedFulfillment": "La préparation peut prendre plus de temps que d’habitude."
   },
   "navigation": {
@@ -682,6 +685,9 @@
     "networkError": "Le calcul a échoué. Veuillez réessayer."
   },
   "tcgShop": {
+    "stockFormats": "Filtrer les produits en stock",
+    "seeUnderOrder": "Voir les produits sur demande",
+    "noStockInSelection": "Essayez un autre filtre ou consultez les produits sur demande.",
     "catalogName": "Jeux de cartes à collectionner",
     "games": "Choisissez votre jeu",
     "allProducts": "Voir tout le catalogue",

@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "We couldn't update your region preferences. Please try again."
   },
   "footer": {
+    "contact": "Contact",
     "description": "Booster boxes, packs, decks and accessories for your favourite trading card games.",
     "shop": "Shop",
     "allProducts": "All Products",
@@ -191,6 +192,8 @@
     "underOrder": "On request",
     "restocking": "Restocking",
     "consultAvailability": "Ask about availability",
+    "consultByEmail": "Email us",
+    "consultationSubject": "Enquiry about {product}",
     "extendedFulfillment": "Preparation may take longer than usual.",
     "standardEdition": "Standard edition",
     "unavailableVariantHelp": "Options marked as out of stock remain in the catalog but cannot be purchased right now."
@@ -682,6 +685,9 @@
     "networkError": "The estimate failed. Please try again."
   },
   "tcgShop": {
+    "stockFormats": "Filter in-stock products",
+    "seeUnderOrder": "View products on request",
+    "noStockInSelection": "Try another filter or browse the products on request.",
     "catalogName": "Trading card games",
     "games": "Pick your game",
     "allProducts": "Browse the full catalogue",

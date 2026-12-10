@@ -11,6 +11,7 @@ import {
   useCheckout,
 } from "@/contexts/CheckoutContext";
 import { POLICY_LINKS } from "@/lib/constants/policies";
+import { STORE_CONTACT } from "@/lib/constants/contact";
 import { getStoreName } from "@/lib/store";
 import { extractBasePath } from "@/lib/utils/path";
 
@@ -59,6 +60,17 @@ function CheckoutFooter() {
           {tp(policy.nameKey)}
         </Link>
       ))}
+      <a
+        href={STORE_CONTACT.whatsappHref}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="text-gray-500 underline hover:text-gray-700"
+      >
+        {STORE_CONTACT.whatsappLabel}
+      </a>
+      <a href={STORE_CONTACT.emailHref} className="text-gray-500 underline hover:text-gray-700">
+        {STORE_CONTACT.email}
+      </a>
     </footer>
   );
 }

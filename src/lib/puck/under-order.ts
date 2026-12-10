@@ -1,4 +1,5 @@
 import type { Data } from "@puckeditor/core";
+import { STORE_CONTACT } from "@/lib/constants/contact";
 
 export interface OrderConsultation {
   description: string;
@@ -54,6 +55,7 @@ export function readProductConsultation(data: Data) {
   let consultation: OrderConsultation | undefined;
   const content = data.content.filter((block) => {
     const { id, text, buttonUrl, buttonText } = block.props;
+    const channel = typeof buttonUrl === "string" ? buttonUrl.split("?", 1)[0] : null;
     if (
       block.type !== "ProductEditorial" ||
       typeof id !== "string" ||
@@ -61,7 +63,7 @@ export function readProductConsultation(data: Data) {
       typeof text !== "string" ||
       typeof buttonText !== "string" ||
       typeof buttonUrl !== "string" ||
-      !/^(?:https:\/\/wa\.me\/34618444626(?:\?text=.+)?|mailto:ayuda@bisontcg\.com(?:\?subject=.+)?)$/.test(buttonUrl)
+      (channel !== STORE_CONTACT.whatsappHref && channel !== STORE_CONTACT.emailHref)
     ) return true;
 
     consultation ??= { description: text, href: buttonUrl, label: buttonText };

@@ -6,7 +6,8 @@ import { PRODUCT_PAGE_EXPAND } from "@/lib/data/cached";
 import { ProductDetails } from "./ProductDetails";
 
 vi.mock("next-intl", () => ({
-  useTranslations: () => (key: string) => key,
+  useTranslations: () => (key: string, values?: { product?: string }) =>
+    values?.product ? `${key}: ${values.product}` : key,
 }));
 
 vi.mock("@/components/products/MediaGallery", () => ({
@@ -88,6 +89,10 @@ describe("ProductDetails", () => {
     );
     expect(screen.getByRole("heading", { name: "underOrder" })).toBeVisible();
     expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", href);
+    expect(screen.getByRole("link", { name: "consultByEmail" })).toHaveAttribute(
+      "href",
+      "mailto:ayuda@bisontcg.com?subject=consultationSubject%3A%20Single%20Variant%20Product",
+    );
     expect(screen.getByText("Consulta el plazo")).toBeVisible();
     expect(screen.queryByText("outOfStock")).toBeNull();
     expect(screen.queryByRole("button", { name: "addToCart" })).toBeNull();

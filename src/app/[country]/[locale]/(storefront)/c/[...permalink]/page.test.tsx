@@ -3,6 +3,8 @@ import type { Data } from "@puckeditor/core";
 import type { ReactElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { CategoryPuckRenderer } from "@/components/puck/CategoryPuckRenderer";
+import { ProductListing } from "@/components/products/ProductListing";
+import { UnderOrderShelf } from "@/components/products/UnderOrderShelf";
 import { PRODUCT_CARD_FIELDS } from "@/lib/data/cached";
 import CategoryPage from "./page";
 
@@ -73,6 +75,28 @@ beforeEach(() => {
 });
 
 describe("category Puck product request budget", () => {
+  it("keeps the consultation shelf visible when clients filter the stock list", async () => {
+    mocks.page.mockResolvedValue(published("Banner", {
+      id: "bison-upcoming-under-order-5103",
+      title: "Nauctis",
+      buttonUrl: "/es/es/products/mtg-nauctis",
+    }));
+    const tree = await CategoryPage({
+      params: Promise.resolve({ country: "es", locale: "es", permalink: ["tcg", "mtg"] }),
+      searchParams: Promise.resolve({ format: "commander" }),
+    });
+    const sections = tree.props.children as ReactElement[];
+    const catalog = sections.find((child) => child?.type === "div");
+    const children = (catalog?.props as { children: ReactElement[] }).children;
+    expect(children.find((child) => child?.type === UnderOrderShelf)).toBeDefined();
+    expect(children.find((child) => child?.type === ProductListing)?.props).toMatchObject({
+      availableOnly: true,
+      hideWhenEmpty: false,
+      baseParams: { tags_name_in: ["bison-format:commander"] },
+    });
+    expect(mocks.products).not.toHaveBeenCalled();
+  });
+
   it("skips the unused eight-product request for the CategoryHero fallback", async () => {
     expect(await pageProducts()).toEqual([]);
     expect(mocks.products).not.toHaveBeenCalled();

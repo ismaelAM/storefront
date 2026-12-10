@@ -1,7 +1,9 @@
 import type { Category } from "@spree/sdk";
+import { Mail, MessageCircle } from "lucide-react";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
 import type { ReactNode } from "react";
+import { STORE_CONTACT } from "@/lib/constants/contact";
 import { POLICY_LINKS } from "@/lib/constants/policies";
 import { isWholesaleEnabled } from "@/lib/spree";
 import { getSiteAppearance, type SiteAppearance } from "@/lib/puck/get-site-appearance";
@@ -44,10 +46,21 @@ export async function Footer({ basePath, locale, categoryLinks, appearance }: Fo
   return (
     <footer style={{ backgroundColor: colors.footerBackground, color: colors.footerText }}>
       <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-5">
+        <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-5">
           <div className="col-span-1 md:col-span-2">
             <span className="text-xl font-bold" style={headingStyle}>{storeName}</span>
             <p className="mt-4 max-w-md text-sm leading-6" style={linkStyle}>{t("description")}</p>
+            <address className="mt-5 space-y-2 not-italic">
+              <h3 className="text-sm font-semibold" style={headingStyle}>{t("contact")}</h3>
+              <a href={STORE_CONTACT.whatsappHref} className="flex w-fit items-center gap-2 text-sm underline underline-offset-4">
+                <MessageCircle className="size-4" aria-hidden="true" />
+                {STORE_CONTACT.whatsappLabel}
+              </a>
+              <a href={STORE_CONTACT.emailHref} className="flex w-fit items-center gap-2 text-sm underline underline-offset-4">
+                <Mail className="size-4" aria-hidden="true" />
+                {STORE_CONTACT.email}
+              </a>
+            </address>
           </div>
 
           <div>

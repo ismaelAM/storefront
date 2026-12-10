@@ -53,6 +53,7 @@
     "updatePreferencesFailed": "Nie udało się zaktualizować preferencji regionalnych. Spróbuj ponownie."
   },
   "footer": {
+    "contact": "Kontakt",
     "description": "Pudełka, boostery, talie i akcesoria do Twoich ulubionych gier karcianych.",
     "shop": "Sklep",
     "allProducts": "Wszystkie produkty",
@@ -193,6 +194,8 @@
     "underOrder": "Na zamówienie",
     "restocking": "W trakcie uzupełniania zapasów",
     "consultAvailability": "Zapytaj o dostępność",
+    "consultByEmail": "Napisz e-mail",
+    "consultationSubject": "Pytanie o {product}",
     "extendedFulfillment": "Przygotowanie zamówienia może potrwać dłużej niż zwykle."
   },
   "navigation": {
@@ -682,6 +685,9 @@
     "networkError": "Nie udało się obliczyć ceny. Spróbuj ponownie."
   },
   "tcgShop": {
+    "stockFormats": "Filtruj produkty dostępne od ręki",
+    "seeUnderOrder": "Zobacz produkty na zamówienie",
+    "noStockInSelection": "Wypróbuj inny filtr lub zobacz produkty na zamówienie.",
     "catalogName": "Kolekcjonerskie gry karciane",
     "games": "Wybierz swoją grę",
     "allProducts": "Zobacz cały katalog",
