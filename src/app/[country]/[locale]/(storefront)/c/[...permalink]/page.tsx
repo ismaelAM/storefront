@@ -7,10 +7,12 @@ import type { Metadata } from "next";
 import { CategoryPuckRenderer } from "@/components/puck/CategoryPuckRenderer";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { ProductListing } from "@/components/products/ProductListing";
+import { UnderOrderShelf } from "@/components/products/UnderOrderShelf";
 import { getCategory, getCategoryProducts } from "@/lib/data/categories";
 import { resolveCurrency } from "@/lib/data/markets";
 import { getCategoryPageData } from "@/lib/puck/get-category-data";
 import { getCategoryCatalogParams } from "@/lib/puck/category-catalog";
+import { readCategoryConsultations } from "@/lib/puck/under-order";
 import { getProductFilters } from "@/lib/data/products";
 import { generateCategoryMetadata } from "@/lib/metadata/category";
 import {
@@ -111,7 +113,15 @@ export default async function CategoryPage({
     ],
     root: {},
   };
-  const data = await getCategoryPageData(fullPermalink, fallbackData);
+  const { data, cards } = readCategoryConsultations(
+    await getCategoryPageData(fullPermalink, fallbackData),
+  );
+  const { priceMin, priceMax, optionValues } = listingState.filters;
+  const showConsultations = cards.length > 0 && !format && !listingState.query
+    && priceMin === undefined && priceMax === undefined && optionValues.length === 0;
+  const stockHeading = showConsultations
+    ? (await getTranslations({ locale: locale as Locale, namespace: "products" }))("inStock")
+    : undefined;
   const categoryCatalogParams = getCategoryCatalogParams(data);
   const categoryProducts =
     categoryCatalogParams.limit === 0
@@ -139,7 +149,7 @@ export default async function CategoryPage({
         showHero={false}
       />
 
-      <div className="container mx-auto px-4 pt-4 sm:px-6 lg:px-8">
+      <div className="container mx-auto px-4 pb-10 pt-4 sm:px-6 lg:px-8">
         <nav aria-label={t("allFormats")} className="mb-5 flex flex-wrap gap-2">
           {([undefined, "boosters", "decks", "commander", "standard", "sets"] as const)
             .filter((option) => !option || readTcgFormat(option, fullPermalink))
@@ -166,9 +176,14 @@ export default async function CategoryPage({
           categoryId={category.id}
           baseParams={{ in_category: category.id, tags_name_in: [formatTag] }}
           availableOnly
+          heading={stockHeading}
+          hideWhenEmpty={showConsultations}
           fetchProducts={fetchCategoryProducts}
           fetchFilters={getProductFilters}
         />
+        {showConsultations && (
+          <UnderOrderShelf cards={cards} basePath={basePath} locale={locale as Locale} />
+        )}
       </div>
     </div>
   );

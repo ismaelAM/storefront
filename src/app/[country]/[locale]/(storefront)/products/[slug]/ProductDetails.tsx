@@ -21,11 +21,13 @@ import { useHiddenPricing } from "@/contexts/HiddenPricingContext";
 import { useStore } from "@/contexts/StoreContext";
 import { trackAddToCart, trackViewItem } from "@/lib/analytics/gtm";
 import type { ProductDetailsData, ProductPageVariant } from "@/lib/data/product-details-data";
+import type { OrderConsultation } from "@/lib/puck/under-order";
 
 interface ProductDetailsProps {
   product: ProductDetailsData;
   basePath: string;
   shortDescription: string;
+  consultation?: OrderConsultation;
 }
 
 function isIsbnLike(value: string | null | undefined): boolean {
@@ -48,6 +50,7 @@ export function ProductDetails({
   product,
   basePath,
   shortDescription,
+  consultation,
 }: ProductDetailsProps) {
   const { addItem } = useCart();
   const { currency } = useStore();
@@ -137,6 +140,10 @@ export function ProductDetails({
   const preorderShipsAt = hasVariants
     ? selectedVariant?.preorder_ships_at
     : product.preorder_ships_at;
+  const orderConsultation =
+    !isPurchasable && !isInStock && !isPreorder && !pricesHidden
+      ? consultation
+      : undefined;
 
   const handleAddToCart = async () => {
     const variantId =
@@ -155,7 +162,7 @@ export function ProductDetails({
 
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8  py-8">
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-12">
         {/* Media Gallery */}
         <div>
           <MediaGallery
@@ -167,7 +174,7 @@ export function ProductDetails({
 
         {/* Product Info */}
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">{product.name}</h1>
+          <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">{product.name}</h1>
           <p className="mt-3 max-w-2xl text-sm leading-6 text-gray-600 sm:text-base">
             {shortDescription}
           </p>
@@ -211,18 +218,32 @@ export function ProductDetails({
                   </p>
                 )}
               </div>
-            ) : isPurchasable ? (
-              <div className="space-y-1">
-                <span className="inline-flex items-center gap-1.5 text-green-600">
-                  <CircleCheckBig className="w-5 h-5" />
-                  {t("availableToOrder")}
-                </span>
-                {!isInStock && (
-                  <p className="text-sm text-gray-500">
-                    {t("extendedFulfillment")}
-                  </p>
-                )}
+            ) : orderConsultation ? (
+              <div className="rounded-xl border bg-muted px-4 py-4 sm:px-5">
+                <h2 className="inline-flex items-center gap-2 font-semibold text-foreground">
+                  <CalendarClock className="size-5 text-primary" aria-hidden="true" />
+                  {t("underOrder")}
+                </h2>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                  {orderConsultation.description}
+                </p>
+                <Button asChild className="mt-4">
+                  <a href={orderConsultation.href}>{orderConsultation.label}</a>
+                </Button>
               </div>
+            ) : isPurchasable && !isInStock ? (
+              <div className="space-y-1 rounded-xl border bg-muted px-4 py-3">
+                <span className="inline-flex items-center gap-2 font-semibold text-foreground">
+                  <CalendarClock className="size-5 text-primary" aria-hidden="true" />
+                  {t("restocking")}
+                </span>
+                <p className="text-sm text-muted-foreground">{t("extendedFulfillment")}</p>
+              </div>
+            ) : isPurchasable ? (
+              <span className="inline-flex items-center gap-1.5 text-green-600">
+                <CircleCheckBig className="w-5 h-5" />
+                {t("inStock")}
+              </span>
             ) : (
               <span className="inline-flex items-center gap-1.5 text-red-600">
                 <CircleX className="w-5 h-5" />
@@ -238,13 +259,14 @@ export function ProductDetails({
                 variants={variants}
                 optionTypes={optionTypes}
                 selectedVariant={selectedVariant}
+                underOrder={Boolean(orderConsultation) && !product.purchasable}
                 onVariantChange={setSelectedVariant}
               />
             </div>
           )}
 
           {/* Quantity & Add to Cart */}
-          <div className="mt-8">
+          {!orderConsultation && <div className="mt-8">
             {pricesHidden ? (
               // Guest on a prices-hidden channel: no pricing, no ordering —
               // route them through the wholesale sign-in first.
@@ -283,7 +305,7 @@ export function ProductDetails({
                 </Button>
               </div>
             )}
-          </div>
+          </div>}
 
           {/* Description */}
           {product.description_html && (

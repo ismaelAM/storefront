@@ -71,6 +71,28 @@ const productWithoutCustomVariants = {
 } as unknown as Product;
 
 describe("ProductDetails", () => {
+  it("replaces the sold-out purchase controls with a consultation for a curated unavailable item", () => {
+    const product = getProductDetailsData({
+      ...productWithoutCustomVariants,
+      in_stock: false,
+      purchasable: false,
+    });
+    const href = "https://wa.me/34618444626?text=Consulta";
+    render(
+      <ProductDetails
+        product={product}
+        basePath="/es/es"
+        shortDescription=""
+        consultation={{ description: "Consulta el plazo", href, label: "WhatsApp" }}
+      />,
+    );
+    expect(screen.getByRole("heading", { name: "underOrder" })).toBeVisible();
+    expect(screen.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", href);
+    expect(screen.getByText("Consulta el plazo")).toBeVisible();
+    expect(screen.queryByText("outOfStock")).toBeNull();
+    expect(screen.queryByRole("button", { name: "addToCart" })).toBeNull();
+  });
+
   it.each([
     { inStock: false, purchasable: true, preorder: false, preparation: true },
     { inStock: true, purchasable: true, preorder: false, preparation: false },
@@ -130,6 +152,7 @@ describe("ProductDetails", () => {
       />,
     );
     expect(screen.getByText("extendedFulfillment")).toBeInTheDocument();
+    expect(screen.getByText("restocking")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "addToCart" })).toBeEnabled();
   });
 

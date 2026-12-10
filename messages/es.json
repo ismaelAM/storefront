@@ -188,7 +188,10 @@
     "preorderShipsAt": "Envío previsto: {date}",
     "availableToOrder": "Disponible",
     "preorderHelp": "Reserva ahora; se enviará cuando llegue la fecha de lanzamiento.",
-    "extendedFulfillment": "Preparación: 2–3 días laborables",
+    "underOrder": "Bajo pedido",
+    "restocking": "En reposición",
+    "consultAvailability": "Consultar disponibilidad",
+    "extendedFulfillment": "La preparación puede tardar más de lo habitual.",
     "standardEdition": "Edición estándar",
     "unavailableVariantHelp": "Las opciones marcadas como agotadas siguen en el catálogo, pero no se pueden comprar ahora mismo."
   },

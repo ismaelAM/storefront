@@ -9,6 +9,7 @@ interface VariantPickerProps<T extends ProductPageVariant> {
   variants: T[];
   optionTypes: ProductPageOptionType[];
   selectedVariant: T | null;
+  underOrder?: boolean;
   onVariantChange: (variant: T | null) => void;
 }
 
@@ -37,9 +38,11 @@ export function VariantPicker<T extends ProductPageVariant>({
   variants,
   optionTypes,
   selectedVariant,
+  underOrder = false,
   onVariantChange,
 }: VariantPickerProps<T>) {
   const t = useTranslations("products");
+  const unavailableHelp = t(underOrder ? "consultAvailability" : "unavailableVariantHelp");
 
   const effectiveOptionTypes = useMemo<ProductPageOptionType[]>(() => {
     if (optionTypes.length > 0) {
@@ -312,14 +315,14 @@ export function VariantPicker<T extends ProductPageVariant>({
                       disabled={!isAvailable}
                       title={
                         !isPurchasable && isAvailable
-                          ? t("unavailableVariantHelp")
+                          ? unavailableHelp
                           : displayOptionValue(optionType, value)
                       }
                       className={`
                         relative h-10 w-10 overflow-hidden rounded-lg border transition-all
                         ${isSelected ? "border-gray-900 ring-2 ring-primary ring-offset-2" : "border-gray-200"}
                         ${!isAvailable ? "cursor-not-allowed opacity-30" : "cursor-pointer"}
-                        ${!isPurchasable && isAvailable ? "border-red-300 opacity-55" : ""}
+                        ${!isPurchasable && isAvailable && !underOrder ? "border-red-300 opacity-55" : ""}
                       `}
                       style={
                         optionValue?.image_url
@@ -332,7 +335,7 @@ export function VariantPicker<T extends ProductPageVariant>({
                             : { backgroundColor: "#e5e7eb" }
                       }
                     >
-                      {!isPurchasable && isAvailable && (
+                      {!isPurchasable && isAvailable && !underOrder && (
                         <span className="absolute inset-0 flex items-center justify-center">
                           <span className="absolute h-0.5 w-full rotate-45 bg-red-400" />
                         </span>
@@ -361,7 +364,7 @@ export function VariantPicker<T extends ProductPageVariant>({
                       disabled={!isAvailable}
                       title={
                         isUnavailable
-                          ? t("unavailableVariantHelp")
+                          ? unavailableHelp
                           : displayOptionValue(optionType, value)
                       }
                       className={[
@@ -369,7 +372,7 @@ export function VariantPicker<T extends ProductPageVariant>({
                         isSelected
                           ? "ring-2 ring-primary ring-offset-2 border-primary"
                           : "",
-                        isUnavailable
+                        isUnavailable && !underOrder
                           ? "border-red-200 bg-red-50 text-red-700 hover:bg-red-50 hover:text-red-700"
                           : "",
                       ]
@@ -378,7 +381,7 @@ export function VariantPicker<T extends ProductPageVariant>({
                     >
                       <span
                         className={
-                          isUnavailable
+                          isUnavailable && !underOrder
                             ? "line-through decoration-red-300"
                             : undefined
                         }
@@ -386,8 +389,8 @@ export function VariantPicker<T extends ProductPageVariant>({
                         {displayOptionValue(optionType, value)}
                       </span>
                       {isUnavailable && (
-                        <span className="rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-red-700 no-underline">
-                          {t("outOfStock")}
+                        <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-semibold no-underline ${underOrder ? "bg-muted text-foreground" : "bg-red-100 text-red-700"}`}>
+                          {t(underOrder ? "underOrder" : "outOfStock")}
                         </span>
                       )}
                     </Button>
@@ -398,7 +401,7 @@ export function VariantPicker<T extends ProductPageVariant>({
 
             {hasUnavailableValues && (
               <p className="mt-2 text-xs text-gray-500">
-                {t("unavailableVariantHelp")}
+                {unavailableHelp}
               </p>
             )}
           </div>

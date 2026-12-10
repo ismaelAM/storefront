@@ -15,6 +15,7 @@ import {
 } from "@/lib/data/cached";
 import { generateProductMetadata } from "@/lib/metadata/product";
 import { getProductPageData } from "@/lib/puck/get-product-data";
+import { readProductConsultation } from "@/lib/puck/under-order";
 import {
   buildBreadcrumbJsonLd,
   buildCanonicalUrl,
@@ -153,7 +154,9 @@ export default async function ProductPage({
     content: [],
     root: {},
   };
-  const productPageData = await getProductPageData(slug, fallbackData);
+  const { data: productPageData, consultation } = readProductConsultation(
+    await getProductPageData(slug, fallbackData),
+  );
 
   return (
     <>
@@ -186,11 +189,12 @@ export default async function ProductPage({
         )}
       </div>
 
-      <ProductPuckRenderer data={productPageData} />
+      {productPageData.content.length > 0 && <ProductPuckRenderer data={productPageData} />}
       <ProductDetails
         product={getProductDetailsData(product)}
         basePath={basePath}
         shortDescription={shortDescription}
+        consultation={consultation}
       />
     </>
   );

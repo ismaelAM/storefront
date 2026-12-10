@@ -190,7 +190,10 @@
     "unavailableVariantHelp": "Les options marquées en rupture de stock restent au catalogue, mais ne peuvent pas être achetées pour le moment.",
     "availableToOrder": "Disponible",
     "preorderHelp": "Commandez maintenant ; l’envoi aura lieu à la date de sortie.",
-    "extendedFulfillment": "Délai de préparation : 2 à 3 jours ouvrés"
+    "underOrder": "Sur demande",
+    "restocking": "En réapprovisionnement",
+    "consultAvailability": "Vérifier la disponibilité",
+    "extendedFulfillment": "La préparation peut prendre plus de temps que d’habitude."
   },
   "navigation": {
     "home": "Accueil",

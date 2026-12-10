@@ -19,9 +19,18 @@ export function HomePuckRenderer({
   basePath,
   data,
 }: HomePuckRendererProps) {
+  const hasOffers = products.some((product) => !product.preorder);
+  const hasPreorders = products.some((product) => product.preorder);
+  const content = data.content.filter((block) => {
+    if (block.type !== "ProductGrid") return true;
+    if (block.props.productFilter === "sale") return hasOffers;
+    if (block.props.productFilter === "preorder") return hasPreorders;
+    return true;
+  });
+
   return (
     <PuckProductsProvider products={products} catalogProducts={catalogProducts} basePath={basePath}>
-      <Render config={enhancedConfig} data={data} />
+      <Render config={enhancedConfig} data={{ ...data, content }} />
     </PuckProductsProvider>
   );
 }

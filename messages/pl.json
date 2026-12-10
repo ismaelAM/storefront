@@ -190,7 +190,10 @@
     "unavailableVariantHelp": "Opcje oznaczone jako niedostępne pozostają w katalogu, ale obecnie nie można ich kupić.",
     "availableToOrder": "Dostępny",
     "preorderHelp": "Zamów teraz; wysyłka nastąpi w dniu premiery.",
-    "extendedFulfillment": "Czas przygotowania: 2–3 dni robocze"
+    "underOrder": "Na zamówienie",
+    "restocking": "W trakcie uzupełniania zapasów",
+    "consultAvailability": "Zapytaj o dostępność",
+    "extendedFulfillment": "Przygotowanie zamówienia może potrwać dłużej niż zwykle."
   },
   "navigation": {
     "home": "Strona główna",

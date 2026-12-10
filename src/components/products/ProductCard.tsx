@@ -129,9 +129,10 @@ export const ProductCard = memo(function ProductCard({
         ) : !product.purchasable ? (
           <span className="mt-2 text-sm text-gray-500">{t("outOfStock")}</span>
         ) : !product.in_stock ? (
-          <span className="mt-2 text-sm text-gray-500">
-            {t("extendedFulfillment")}
-          </span>
+          <div className="mt-2 space-y-0.5 text-sm">
+            <p className="font-medium text-foreground">{t("restocking")}</p>
+            <p className="text-muted-foreground">{t("extendedFulfillment")}</p>
+          </div>
         ) : null}
       </div>
     </div>

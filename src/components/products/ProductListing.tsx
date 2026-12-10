@@ -48,6 +48,9 @@ interface ProductListingProps {
   ) => Promise<ProductFiltersResponse>;
   /** Shown when the fetch returns zero results. */
   emptyMessage?: string;
+  heading?: string;
+  /** Category landings can present their own collection below an empty list. */
+  hideWhenEmpty?: boolean;
 }
 
 /**
@@ -94,7 +97,9 @@ async function ProductListingInner({
   fetchProducts,
   fetchFilters,
   emptyMessage,
-}: ProductListingProps): Promise<ReactElement> {
+  heading,
+  hideWhenEmpty,
+}: ProductListingProps): Promise<ReactElement | null> {
   const t = await getTranslations({ locale, namespace: "products" });
 
   const activeFilters = availableOnly
@@ -149,9 +154,11 @@ async function ProductListingInner({
   const totalPages = productsResponse.meta.pages;
 
   const hasResults = products.length > 0;
+  if (!hasResults && hideWhenEmpty) return null;
 
   return (
     <>
+      {heading && <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">{heading}</h2>}
       <ListingFilterBar
         filtersData={availableOnly && filtersResponse
           ? { ...filtersResponse, filters: filtersResponse.filters.filter((filter) => filter.type !== "availability") }
