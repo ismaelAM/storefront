@@ -49,6 +49,10 @@ export default async function ProductsPage({
   const listId = underOrder ? "under-order-catalog" : query ? "search-results" : "all-products";
   const listName = underOrder ? "Under Order" : query ? "Search Results" : "All Products";
 
+  if (underOrder && !query && !listingState.filters.sortBy) {
+    listingState.filters.sortBy = "-available_on";
+  }
+
   return (
     <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
       <div className="mb-8">
@@ -57,15 +61,13 @@ export default async function ProductsPage({
             {t("searchResultsFor", { query })}
           </h1>
         ) : (
-          <>
-            <h1 className="text-3xl font-bold text-gray-900">
-              {t("allProducts")}
-            </h1>
-          </>
+          <h1 className="text-3xl font-bold text-gray-900">
+            {t("allProducts")}
+          </h1>
         )}
       </div>
 
-      <nav aria-label={t("availability")} className="flex flex-wrap gap-2">
+      <nav aria-label={t("availability")} className="mb-4 flex flex-wrap gap-2">
         {(["stock", "under-order"] as const).map((option) => (
           <Link
             key={option}
@@ -81,7 +83,7 @@ export default async function ProductsPage({
         ))}
       </nav>
       {underOrder && (
-        <p className="mt-3 max-w-2xl text-sm leading-6 text-muted-foreground">
+        <p className="mb-4 max-w-2xl text-sm leading-6 text-muted-foreground">
           {t("underOrderHelp")}
         </p>
       )}
@@ -96,6 +98,7 @@ export default async function ProductsPage({
         baseParams={{ tags_name_in: [underOrder ? TCG_UNDER_ORDER_TAG : TCG_CATALOG_TAG] }}
         availableOnly={!underOrder}
         hideAvailability
+        hideOptionFilters={underOrder}
         fetchProducts={getProducts}
         fetchFilters={getProductFilters}
         emptyMessage={

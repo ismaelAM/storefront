@@ -31,8 +31,22 @@ describe("public catalog selection", () => {
     expect(listing.props).toMatchObject({
       availableOnly,
       hideAvailability: true,
+      hideOptionFilters: scope === "under-order",
       baseParams: { tags_name_in: [tag] },
       state: { query: "Nauctis" },
     });
+  });
+
+  it("shows recently added references first without overriding a chosen sort", async () => {
+    const renderListing = async (sort?: string) => {
+      const tree = await ProductsPage({
+        params,
+        searchParams: Promise.resolve({ scope: "under-order", sort }),
+      });
+      return tree.props.children.find((child: { type?: unknown }) => child?.type === ProductListing);
+    };
+
+    expect((await renderListing()).props.state.filters.sortBy).toBe("-available_on");
+    expect((await renderListing("price")).props.state.filters.sortBy).toBe("price");
   });
 });

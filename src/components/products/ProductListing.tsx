@@ -35,6 +35,7 @@ interface ProductListingProps {
   baseParams?: ProductListParams;
   availableOnly?: boolean;
   hideAvailability?: boolean;
+  hideOptionFilters?: boolean;
   /**
    * Server action fetching a page of products. Must be a server action
    * reference (not an inline closure) so it can be passed to the client
@@ -96,6 +97,7 @@ async function ProductListingInner({
   baseParams,
   availableOnly,
   hideAvailability,
+  hideOptionFilters,
   fetchProducts,
   fetchFilters,
   emptyMessage,
@@ -103,9 +105,11 @@ async function ProductListingInner({
   hideWhenEmpty,
 }: ProductListingProps): Promise<ReactElement | null> {
   const showAvailability = !availableOnly && !hideAvailability;
-  const activeFilters = !showAvailability
-    ? { ...state.filters, availability: undefined }
-    : state.filters;
+  const activeFilters = {
+    ...state.filters,
+    availability: showAvailability ? state.filters.availability : undefined,
+    optionValues: hideOptionFilters ? [] : state.filters.optionValues,
+  };
   const queryParams = buildProductQueryParams(activeFilters, state.query);
   const availabilityParams = availableOnly ? { in_stock: true } : {};
 
@@ -162,14 +166,20 @@ async function ProductListingInner({
   const hasResults = products.length > 0;
   if (!hasResults && hideWhenEmpty) return null;
   const t = await getTranslations({ locale, namespace: "products" });
+  const visibleFilters = filtersResponse && {
+    ...filtersResponse,
+    filters: filtersResponse.filters.filter((filter) => {
+      if (filter.type === "availability") return showAvailability;
+      if (filter.type === "option") return !hideOptionFilters;
+      return true;
+    }),
+  };
 
   return (
     <>
       {heading && <h2 className="mb-3 text-2xl font-bold tracking-tight text-foreground">{heading}</h2>}
       <ListingFilterBar
-        filtersData={!showAvailability && filtersResponse
-          ? { ...filtersResponse, filters: filtersResponse.filters.filter((filter) => filter.type !== "availability") }
-          : filtersResponse}
+        filtersData={visibleFilters}
         activeFilters={activeFilters}
         totalCount={totalCount}
       />
