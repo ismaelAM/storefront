@@ -90,6 +90,18 @@ describe.each([
 });
 
 describe("catalogue cache policy and customer pricing", () => {
+  it("reuses category metadata longer and checks missing categories sooner", async () => {
+    api.category.mockResolvedValueOnce({ id: "tcg-game" });
+    await expect(getCategory("tcg/game")).resolves.toMatchObject({ id: "tcg-game" });
+    expect(cacheLife).toHaveBeenLastCalledWith("hours");
+
+    api.category.mockRejectedValueOnce(
+      new SpreeError({ error: { code: "record_not_found", message: "Missing" } }, 404),
+    );
+    await expect(getCategory("tcg/future-game")).rejects.toMatchObject({ status: 404 });
+    expect(cacheLife).toHaveBeenLastCalledWith("tenMinutes");
+  });
+
   it("forwards sparse detail fields and relation expansions together", async () => {
     const resource = { id: "sample", name: "Cards" };
     api.product.mockResolvedValue(resource);

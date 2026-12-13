@@ -8,6 +8,23 @@ import {
   type PublicOfferProduct,
 } from "./offers";
 
+/** A cheap preflight before claiming the day or loading the image renderer. */
+export async function hasCurrentDailyOfferRotation(dayKey: string): Promise<boolean> {
+  const { data, error } = await createSupabaseClient()
+    .from("catalog_daily_offer_state")
+    .select("id")
+    .eq("id", "primary")
+    .eq("day_key", dayKey)
+    .not("spree_price_list_id", "is", null)
+    .neq("spree_price_list_id", "")
+    .not("last_rotated_at", "is", null)
+    .is("last_error", null)
+    .is("pending_rotation", null)
+    .maybeSingle();
+  if (error) throw new Error("No se pudo comprobar la rotación de hoy.");
+  return Boolean(data);
+}
+
 export async function getDailySocialOffers() {
   const db = createSupabaseClient();
   const { data, error } = await db

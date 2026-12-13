@@ -35,15 +35,19 @@ export async function cachedGetCategory(
   options: { locale?: string; country?: string },
 ) {
   "use cache: remote";
-  if (idOrPermalink === "tcg") cacheLife("hours");
-  else cacheLife("tenMinutes");
   cacheTag("category");
   // The remote cache serializes thrown errors without their custom status.
   // Carry a confirmed absence as data and restore the SDK error outside it.
   try {
-    return await getClient().categories.get(idOrPermalink, params, options);
+    const category = await getClient().categories.get(idOrPermalink, params, options);
+    // Taxonomy changes less often than the prices and stock fetched separately.
+    cacheLife("hours");
+    return category;
   } catch (error) {
-    if (error instanceof SpreeError && error.status === 404) return null;
+    if (error instanceof SpreeError && error.status === 404) {
+      cacheLife(idOrPermalink === "tcg" ? "hours" : "tenMinutes");
+      return null;
+    }
     throw error;
   }
 }

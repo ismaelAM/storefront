@@ -64,6 +64,7 @@ export async function Breadcrumbs({
               ) : (
                 <Link
                   href={item.href}
+                  prefetch={false}
                   className="text-primary hover:text-primary/70"
                 >
                   {item.name}

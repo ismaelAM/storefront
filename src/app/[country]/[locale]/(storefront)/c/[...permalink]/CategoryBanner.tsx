@@ -1,5 +1,4 @@
 import type { Category } from "@spree/sdk";
-import { cacheLife, cacheTag } from "next/cache";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/navigation/Breadcrumbs";
 
@@ -10,16 +9,12 @@ interface CategoryBannerProps {
   showHero?: boolean;
 }
 
-export async function CategoryBanner({
+export function CategoryBanner({
   category,
   basePath,
   locale,
   showHero = true,
 }: CategoryBannerProps) {
-  "use cache: remote";
-  cacheLife("minutes");
-  cacheTag("category-banner");
-
   return (
     <>
       {showHero && (
@@ -68,6 +63,7 @@ export async function CategoryBanner({
               <Link
                 key={child.id}
                 href={`${basePath}/c/${child.permalink}`}
+                prefetch={false}
                 className="rounded-lg px-1.5 py-1 text-gray-700 transition-colors hover:bg-gray-100"
               >
                 {child.name}

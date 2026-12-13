@@ -12,6 +12,7 @@ vi.mock("next-intl", () => ({
       home: "Home",
       allProducts: "All Products",
       contact: "Contact",
+      underOrder: "Under order",
       myAccount: "My Account",
       wholesale: "Wholesale",
     })[key] ?? key,
@@ -72,5 +73,9 @@ describe("MobileMenu", () => {
     expect(
       within(menu).getByRole("link", { name: "My Account" }),
     ).toHaveAttribute("href", "/us/en/account");
+    expect(within(menu).getByRole("link", { name: "Under order" }))
+      .toHaveAttribute("href", "/us/en/products?scope=under-order");
+    expect(within(menu).getByRole("link", { name: "Contact" }))
+      .toHaveAttribute("href", "#contact");
   });
 });

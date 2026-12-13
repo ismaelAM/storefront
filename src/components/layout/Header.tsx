@@ -95,7 +95,7 @@ export async function Header({ basePath, locale, mobileNavigation, appearance }:
           <>
             <div className="hidden md:block">
               <Button variant="ghost" size="icon-lg" asChild style={{ color: colors.headerText }}>
-                <Link href={`${basePath}/account`} aria-label={t("account")}>
+                <Link href={`${basePath}/account`} prefetch={false} aria-label={t("account")}>
                   <User className="size-5" />
                 </Link>
               </Button>

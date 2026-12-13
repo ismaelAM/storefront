@@ -1,6 +1,13 @@
 import { timingSafeEqual } from "node:crypto";
+import { madridDailyOfferDay } from "../../../../../supabase/functions/_shared/daily-offer-scheduling";
 
 export const maxDuration = 300;
+const madridHour = new Intl.DateTimeFormat("en-GB", {
+  timeZone: "Europe/Madrid",
+  hour: "2-digit",
+  hourCycle: "h23",
+});
+
 export async function GET(request: Request) {
   const expected = process.env.CRON_SECRET?.trim();
   const provided = request.headers.get("authorization") ?? "";
@@ -12,23 +19,23 @@ export async function GET(request: Request) {
       { status: 401, headers: { "Cache-Control": "no-store" } },
     );
   }
-  // Vercel cron is UTC. Two UTC slots cover DST; only Madrid's 05h runs.
+  // Vercel cron is UTC. The two slots cover both clock offsets in Madrid.
   const now = new Date();
-  const hour = new Intl.DateTimeFormat("en-GB", {
-    timeZone: "Europe/Madrid",
-    hour: "2-digit",
-    hourCycle: "h23",
-  }).format(now);
-  // Keep recovery later in the day if a supplier or Meta is unavailable at 05h.
-  const minute = now.getUTCMinutes();
-  const recovery =
-    [8, 12, 16, 20].includes(now.getUTCHours()) && minute >= 15 && minute < 20;
-  if (hour !== "05" && !recovery)
+  // Allow a few minutes of delay after the 05:10 retry.
+  if (madridHour.format(now) !== "05" || now.getUTCMinutes() >= 15)
     return Response.json(
       { status: "outside_window" },
       { headers: { "Cache-Control": "no-store" } },
     );
   try {
+    const { hasCurrentDailyOfferRotation } = await import("@/lib/social/data");
+    const { dayKey } = madridDailyOfferDay(now);
+    if (!(await hasCurrentDailyOfferRotation(dayKey))) {
+      return Response.json(
+        { status: "waiting_for_rotation" },
+        { headers: { "Cache-Control": "no-store" } },
+      );
+    }
     const { runDailySocialPublication } = await import("@/lib/social/publication");
     return Response.json(await runDailySocialPublication(), {
       headers: { "Cache-Control": "no-store" },

@@ -8,11 +8,13 @@ import { useState } from "react";
 import { RegionPreferences } from "@/components/layout/RegionPreferences";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetClose, SheetContent, SheetFooter, SheetTitle } from "@/components/ui/sheet";
+import { catalogHref } from "@/lib/utils/product-search";
 
 interface MobileMenuProps { rootCategories: Category[]; basePath: string; wholesaleEnabled: boolean; }
 
 export function MobileMenu({ rootCategories, basePath, wholesaleEnabled }: MobileMenuProps) {
   const t = useTranslations("header");
+  const products = useTranslations("products");
   const [open, setOpen] = useState(false);
   const [hasInteracted, setHasInteracted] = useState(false);
 
@@ -23,7 +25,7 @@ export function MobileMenu({ rootCategories, basePath, wholesaleEnabled }: Mobil
   const renderCategoryLinks = (categories: Category[], level = 0): React.ReactNode => categories.map((category) => {
     const hasChildren = Boolean(category.children?.length);
     if (!hasChildren) {
-      return <Link key={category.id} href={`${basePath}/c/${category.permalink}`} onClick={close} className={linkClass} style={{ paddingLeft: `${12 + level * 12}px` }}>{category.name}</Link>;
+      return <Link key={category.id} href={`${basePath}/c/${category.permalink}`} prefetch={false} onClick={close} className={linkClass} style={{ paddingLeft: `${12 + level * 12}px` }}>{category.name}</Link>;
     }
     return (
       <details key={category.id} className="group">
@@ -57,11 +59,12 @@ export function MobileMenu({ rootCategories, basePath, wholesaleEnabled }: Mobil
 
         <nav className="flex flex-1 flex-col gap-0.5 overflow-y-auto px-4 py-2">
           <Link href={basePath || "/"} onClick={close} className={linkClass}>{t("home")}</Link>
+          <Link href={catalogHref(basePath, "under-order")} prefetch={false} onClick={close} className={linkClass}>{products("underOrder")}</Link>
           {renderCategoryLinks(rootCategories)}
           <div className="mt-2 border-t border-gray-200 pt-2">
             {wholesaleEnabled && <Link href={`${basePath}/wholesale`} onClick={close} className={linkClass}>{t("wholesale")}</Link>}
-            <SheetClose asChild><Link href={`${basePath}/account`} className={linkClass}>{t("myAccount")}</Link></SheetClose>
-            <Link href={`${basePath}/#contact`} onClick={close} className={linkClass}>{t("contact")}</Link>
+            <SheetClose asChild><Link href={`${basePath}/account`} prefetch={false} className={linkClass}>{t("myAccount")}</Link></SheetClose>
+            <a href="#contact" onClick={close} className={linkClass}>{t("contact")}</a>
           </div>
         </nav>
         <SheetFooter className="items-center gap-2 border-t border-gray-200 pt-3 lg:hidden"><RegionPreferences variant="menu" /></SheetFooter>

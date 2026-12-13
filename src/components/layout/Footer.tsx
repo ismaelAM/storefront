@@ -27,7 +27,7 @@ interface FooterCategoryLinksProps {
 export function FooterCategoryLinks({ rootCategories, basePath }: FooterCategoryLinksProps) {
   return rootCategories.map((category) => (
     <li key={category.id}>
-      <Link href={`${basePath}/c/${category.permalink}`} className="text-sm transition-colors" style={{ color: "inherit" }}>
+      <Link href={`${basePath}/c/${category.permalink}`} prefetch={false} className="text-sm transition-colors" style={{ color: "inherit" }}>
         {category.name}
       </Link>
     </li>
@@ -50,7 +50,7 @@ export async function Footer({ basePath, locale, categoryLinks, appearance }: Fo
           <div className="col-span-1 md:col-span-2">
             <span className="text-xl font-bold" style={headingStyle}>{storeName}</span>
             <p className="mt-4 max-w-md text-sm leading-6" style={linkStyle}>{t("description")}</p>
-            <address className="mt-5 space-y-2 not-italic">
+            <address id="contact" className="mt-5 scroll-mt-24 space-y-2 not-italic">
               <h3 className="text-sm font-semibold" style={headingStyle}>{t("contact")}</h3>
               <a href={STORE_CONTACT.whatsappHref} className="flex w-fit items-center gap-2 text-sm underline underline-offset-4">
                 <MessageCircle className="size-4" aria-hidden="true" />
@@ -73,10 +73,10 @@ export async function Footer({ basePath, locale, categoryLinks, appearance }: Fo
           <div>
             <h3 className="text-sm font-medium" style={headingStyle}>{t("account")}</h3>
             <ul className="mt-4 space-y-3">
-              <li><Link href={`${basePath}/account`} className="text-sm transition-colors" style={linkStyle}>{t("myAccount")}</Link></li>
-              <li><Link href={`${basePath}/account/orders`} className="text-sm transition-colors" style={linkStyle}>{t("orderHistory")}</Link></li>
-              <li><Link href={`${basePath}/cart`} className="text-sm transition-colors" style={linkStyle}>{t("cart")}</Link></li>
-              {wholesaleEnabled && <li><Link href={`${basePath}/wholesale`} className="text-sm transition-colors" style={linkStyle}>{t("wholesale")}</Link></li>}
+              <li><Link href={`${basePath}/account`} prefetch={false} className="text-sm transition-colors" style={linkStyle}>{t("myAccount")}</Link></li>
+              <li><Link href={`${basePath}/account/orders`} prefetch={false} className="text-sm transition-colors" style={linkStyle}>{t("orderHistory")}</Link></li>
+              <li><Link href={`${basePath}/cart`} prefetch={false} className="text-sm transition-colors" style={linkStyle}>{t("cart")}</Link></li>
+              {wholesaleEnabled && <li><Link href={`${basePath}/wholesale`} prefetch={false} className="text-sm transition-colors" style={linkStyle}>{t("wholesale")}</Link></li>}
             </ul>
           </div>
 
@@ -84,7 +84,7 @@ export async function Footer({ basePath, locale, categoryLinks, appearance }: Fo
             <h3 className="text-sm font-medium" style={headingStyle}>{t("policies")}</h3>
             <ul className="mt-4 space-y-3">
               {POLICY_LINKS.map((policy) => (
-                <li key={policy.slug}><Link href={`${basePath}/policies/${policy.slug}`} className="text-sm transition-colors" style={linkStyle}>{tp(policy.nameKey)}</Link></li>
+                <li key={policy.slug}><Link href={`${basePath}/policies/${policy.slug}`} prefetch={false} className="text-sm transition-colors" style={linkStyle}>{tp(policy.nameKey)}</Link></li>
               ))}
             </ul>
           </div>
