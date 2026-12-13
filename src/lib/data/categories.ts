@@ -45,7 +45,8 @@ export async function cachedGetCategory(
     return category;
   } catch (error) {
     if (error instanceof SpreeError && error.status === 404) {
-      cacheLife(idOrPermalink === "tcg" ? "hours" : "tenMinutes");
+      if (idOrPermalink === "tcg") cacheLife("hours");
+      else cacheLife("tenMinutes");
       return null;
     }
     throw error;
