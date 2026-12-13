@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
+import { ProductPhotoPending } from "@/components/products/ProductPhotoPending";
 import type { readCategoryConsultations } from "@/lib/puck/under-order";
 
 interface UnderOrderShelfProps {
@@ -25,9 +26,9 @@ export async function UnderOrderShelf({ cards, basePath, locale }: UnderOrderShe
               prefetch={false}
               className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card transition-colors hover:border-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
-              {photo && (
-                <div className="aspect-[4/3] bg-muted p-3 sm:p-4">
-                  {/* The published URL is already a 384 px optimized rendition. */}
+              {/* Published photo URLs are already optimized at 384 px. */}
+              <div className="aspect-[4/3] bg-muted p-3 sm:p-4">
+                {photo ? (
                   <img
                     src={photo}
                     alt=""
@@ -37,8 +38,10 @@ export async function UnderOrderShelf({ cards, basePath, locale }: UnderOrderShe
                     decoding="async"
                     className="h-full w-full object-contain"
                   />
-                </div>
-              )}
+                ) : (
+                  <ProductPhotoPending label={t("officialPhotoPending")} />
+                )}
+              </div>
               <div className="flex flex-1 flex-col p-3 sm:p-4">
                 <h3 className="break-words font-semibold leading-snug text-foreground">{title}</h3>
                 {description && <p className="mt-1 text-xs leading-5 text-muted-foreground sm:text-sm">{description}</p>}

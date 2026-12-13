@@ -31,6 +31,18 @@ describe("published consultation content", () => {
     expect(result.data.content).toEqual([unrelated]);
   });
 
+  it("keeps the consultation while hiding a known supplier marker", () => {
+    const source = "https://example.com/rails/recovery-dee9673ca7ee301c6276b342.webp";
+    const supplierMarker = {
+      ...image,
+      props: { ...image.props, src: `/_next/image?url=${encodeURIComponent(source)}&w=384&q=75` },
+    };
+    const result = readCategoryConsultations(page([unrelated, supplierMarker, banner]));
+
+    expect(result.cards[0]).toMatchObject({ slug: "east-blue", photo: undefined });
+    expect(result.data.content).toEqual([unrelated]);
+  });
+
   it("promotes a managed contact block without using unrelated editorial calls to action", () => {
     const contact = {
       type: "ProductEditorial",

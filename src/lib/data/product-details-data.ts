@@ -1,4 +1,5 @@
 import type { CustomField, Media, OptionType, Product, Variant } from "@spree/sdk";
+import { isSupplierPhotoPlaceholder } from "@/lib/utils/product-photo";
 
 function pick<T, K extends keyof T>(value: T, keys: readonly K[]): Pick<T, K> {
   const result = {} as Pick<T, K>;
@@ -92,6 +93,13 @@ export type ProductPageVariant = ReturnType<typeof getVariantDetails>;
 
 /** The server keeps SEO and other catalogue data. Only presentation and cart inputs cross the client boundary. */
 export function getProductDetailsData(product: Product) {
+  const images = (product.media ?? []).map((image): ProductGalleryImage => ({
+    ...pick(image, MEDIA_FIELDS),
+    src: image.xlarge_url || image.large_url || image.original_url || null,
+    thumbnail: image.small_url || image.mini_url || image.original_url || null,
+  }));
+  const media = images.filter((image) => !isSupplierPhotoPlaceholder(image.src));
+
   return {
     ...pick(product, PRODUCT_FIELDS),
     price: product.price && pick(product.price, PRICE_FIELDS),
@@ -99,11 +107,9 @@ export function getProductDetailsData(product: Product) {
     default_variant: product.default_variant && getVariantDetails(product.default_variant),
     variants: (product.variants ?? []).filter(Boolean).map(getVariantDetails),
     option_types: (product.option_types ?? []).map((option) => pick(option, OPTION_TYPE_FIELDS)),
-    media: (product.media ?? []).map((image): ProductGalleryImage => ({
-      ...pick(image, MEDIA_FIELDS),
-      src: image.xlarge_url || image.large_url || image.original_url || null,
-      thumbnail: image.small_url || image.mini_url || image.original_url || null,
-    })),
+    media,
+    officialPhotoPending: !media.some((image) => image.src) &&
+      (media.length !== images.length || isSupplierPhotoPlaceholder(product.thumbnail_url)),
     categories: product.categories?.slice(0, 1).map(({ name }) => ({ name })),
     custom_fields: (product.custom_fields ?? [])
       .filter(isCustomerVisibleField)

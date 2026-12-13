@@ -5,6 +5,7 @@ import {
   getStoreName,
   getStoreUrl,
 } from "@/lib/store";
+import { isSupplierPhotoPlaceholder } from "@/lib/utils/product-photo";
 
 /**
  * Branded social image path (stored in public/), 1200x630.
@@ -319,9 +320,9 @@ export function buildProductJsonLd(
 
   const imageUrls = (product.media || [])
     .map((img: Media) => img.original_url || img.large_url)
-    .filter(Boolean);
+    .filter((url) => url && !isSupplierPhotoPlaceholder(url));
   // Fall back to thumbnail_url if no media from expand
-  if (imageUrls.length === 0 && product.thumbnail_url) {
+  if (imageUrls.length === 0 && product.thumbnail_url && !isSupplierPhotoPlaceholder(product.thumbnail_url)) {
     imageUrls.push(product.thumbnail_url);
   }
   if (imageUrls.length > 0) {

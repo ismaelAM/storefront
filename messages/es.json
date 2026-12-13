@@ -192,6 +192,7 @@
     "preorderShipsAt": "Envío previsto: {date}",
     "availableToOrder": "Disponible",
     "preorderHelp": "Reserva ahora; se enviará cuando llegue la fecha de lanzamiento.",
+    "officialPhotoPending": "Foto oficial pendiente",
     "underOrderHelp": "Consulta la disponibilidad y el plazo antes de hacer el pedido. La preparación puede tardar más de lo habitual.",
     "underOrder": "Bajo pedido",
     "restocking": "En reposición",

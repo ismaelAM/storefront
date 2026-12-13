@@ -19,6 +19,7 @@ import {
   getStoreName,
   getStoreUrl,
 } from "@/lib/store";
+import { isSupplierPhotoPlaceholder } from "@/lib/utils/product-photo";
 
 interface ProductMetadataParams {
   country: string;
@@ -74,15 +75,15 @@ export async function generateProductMetadata({
     : undefined;
 
   const primaryMedia = product.primary_media;
-  const ogSrc =
-    primaryMedia?.og_image_url ||
-    primaryMedia?.original_url ||
-    product.thumbnail_url ||
-    null;
+  const ogSrc = [
+    primaryMedia?.og_image_url,
+    primaryMedia?.original_url,
+    product.thumbnail_url,
+  ].find((url) => url && !isSupplierPhotoPlaceholder(url));
   const ogImage = ogSrc
     ? {
         url: ogSrc,
-        ...(primaryMedia?.og_image_url ? { width: 1200, height: 630 } : {}),
+        ...(ogSrc === primaryMedia?.og_image_url ? { width: 1200, height: 630 } : {}),
         alt: primaryMedia?.alt || product.name,
       }
     : { url: SOCIAL_IMAGE_PATH, width: 1200, height: 630, alt: getStoreName() };

@@ -153,6 +153,20 @@ describe("ProductCard", () => {
     expect(svg).toBeInTheDocument();
   });
 
+  it("explains a verified supplier placeholder without loading it", () => {
+    render(
+      <ProductCard product={{
+        ...outOfStockProduct,
+        thumbnail_url: "https://example.com/rails/recovery-1b1a0e577486da4267c9c49f.webp",
+        tags: ["bison-tcg-under-order"],
+      }} />,
+    );
+
+    expect(screen.getByText("officialPhotoPending")).toBeInTheDocument();
+    expect(screen.getByText("underOrder")).toBeInTheDocument();
+    expect(screen.queryByRole("img")).not.toBeInTheDocument();
+  });
+
   it("uses empty basePath by default", () => {
     render(<ProductCard product={baseProduct} />);
 

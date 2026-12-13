@@ -1,5 +1,6 @@
 import type { Data } from "@puckeditor/core";
 import { STORE_CONTACT } from "@/lib/constants/contact";
+import { isSupplierPhotoPlaceholder } from "@/lib/utils/product-photo";
 
 export interface OrderConsultation {
   description: string;
@@ -32,7 +33,7 @@ export function readCategoryConsultations(data: Data) {
 
     const image = data.content[index - 1];
     const src = image?.props.src;
-    const photo =
+    const pairedPhoto =
       image?.type === "Image" &&
       image.props.id === `bison-photo-${id[1]}` &&
       typeof src === "string" &&
@@ -42,9 +43,10 @@ export function readCategoryConsultations(data: Data) {
 
     // The first sentence describes the format. Current prices live in Spree.
     const description = typeof text === "string" ? text.split(". ", 1)[0] : "";
+    const photo = isSupplierPhotoPlaceholder(pairedPhoto) ? undefined : pairedPhoto;
     cards.push({ slug, title, description, photo });
     consumed.add(index);
-    if (photo) consumed.add(index - 1);
+    if (pairedPhoto) consumed.add(index - 1);
   }
 
   return { cards, data: { ...data, content: data.content.filter((_, i) => !consumed.has(i)) } };

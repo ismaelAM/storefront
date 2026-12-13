@@ -14,6 +14,7 @@ import { QuantityPickerField } from "@/components/cart/QuantityPickerField";
 import { HiddenPricePrompt } from "@/components/products/HiddenPricePrompt";
 import { MediaGallery } from "@/components/products/MediaGallery";
 import { ProductCustomFields } from "@/components/products/ProductCustomFields";
+import { ProductPhotoPending } from "@/components/products/ProductPhotoPending";
 import { VariantPicker } from "@/components/products/VariantPicker";
 import { Button } from "@/components/ui/button";
 import { useCart } from "@/contexts/CartContext";
@@ -170,11 +171,17 @@ export function ProductDetails({
       <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2 lg:gap-12">
         {/* Media Gallery */}
         <div>
-          <MediaGallery
-            images={galleryImages}
-            productName={product.name}
-            activeIndex={variantImageIndex}
-          />
+          {product.officialPhotoPending ? (
+            <div className="aspect-square overflow-hidden rounded-lg">
+              <ProductPhotoPending label={t("officialPhotoPending")} />
+            </div>
+          ) : (
+            <MediaGallery
+              images={galleryImages}
+              productName={product.name}
+              activeIndex={variantImageIndex}
+            />
+          )}
         </div>
 
         {/* Product Info */}

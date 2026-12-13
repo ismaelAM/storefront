@@ -5,8 +5,10 @@ import Link from "next/link";
 import { useTranslations } from "next-intl";
 import { memo } from "react";
 import { HiddenPricePrompt } from "@/components/products/HiddenPricePrompt";
+import { ProductPhotoPending } from "@/components/products/ProductPhotoPending";
 import { ProductImage } from "@/components/ui/product-image";
 import { trackSelectItem } from "@/lib/analytics/gtm";
+import { isSupplierPhotoPlaceholder } from "@/lib/utils/product-photo";
 import { TCG_UNDER_ORDER_TAG } from "../../../supabase/functions/_shared/tcg-shop";
 
 interface ProductCardProps {
@@ -71,15 +73,19 @@ export const ProductCard = memo(function ProductCard({
     <div className="group relative">
       {/* Image */}
       <div className="relative aspect-square bg-gray-100 rounded-md overflow-hidden">
-        <ProductImage
-          src={imageUrl}
-          alt={product.name}
-          fill
-          className={`transition-transform duration-300 group-hover:scale-105 ${underOrder ? "object-contain p-2" : "object-cover"}`}
-          sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 300px"
-          iconClassName="w-16 h-16"
-          fetchPriority={fetchPriority}
-        />
+        {isSupplierPhotoPlaceholder(imageUrl) ? (
+          <ProductPhotoPending label={t("officialPhotoPending")} />
+        ) : (
+          <ProductImage
+            src={imageUrl}
+            alt={product.name}
+            fill
+            className={`transition-transform duration-300 group-hover:scale-105 ${underOrder ? "object-contain p-2" : "object-cover"}`}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 50vw, 300px"
+            iconClassName="w-16 h-16"
+            fetchPriority={fetchPriority}
+          />
+        )}
         {onSale && (
           <span className="absolute top-2 left-2 bg-red-500 text-white text-xs font-medium px-2 py-1 rounded">
             {t("sale")}

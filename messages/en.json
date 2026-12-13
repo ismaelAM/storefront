@@ -192,6 +192,7 @@
     "preorderShipsAt": "Ships by: {date}",
     "availableToOrder": "Available",
     "preorderHelp": "Order now; it will ship when the release date arrives.",
+    "officialPhotoPending": "Official photo pending",
     "underOrderHelp": "Ask about availability and timing before ordering. Preparation may take longer than usual.",
     "underOrder": "On request",
     "restocking": "Restocking",

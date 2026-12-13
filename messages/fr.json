@@ -194,6 +194,7 @@
     "unavailableVariantHelp": "Les options marquées en rupture de stock restent au catalogue, mais ne peuvent pas être achetées pour le moment.",
     "availableToOrder": "Disponible",
     "preorderHelp": "Commandez maintenant ; l’envoi aura lieu à la date de sortie.",
+    "officialPhotoPending": "Photo officielle à venir",
     "underOrderHelp": "Vérifiez la disponibilité et le délai avant de commander. La préparation peut prendre plus de temps que d’habitude.",
     "underOrder": "Sur demande",
     "restocking": "En réapprovisionnement",
